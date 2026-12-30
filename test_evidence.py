@@ -3,7 +3,7 @@
 import unittest
 from datetime import date
 import json
-from fastapi import HTTPException
+from errors import InputError
 from app import Purchase, cards_by_name, evaluate, reconcile, Statement, plan, Plan
 from billing import expires
 from imports import preview, ImportFile
@@ -132,7 +132,7 @@ class Evidence(unittest.TestCase):
             self.sample.replace("12-05", "12-01"),
             self.sample.replace("Dining", "Chase hotel"),
         ]:
-            with self.assertRaises(HTTPException):
+            with self.assertRaises(InputError):
                 check(csv)
 
     def test_issuer_dates_and_fifo(self):
@@ -195,5 +195,5 @@ class Evidence(unittest.TestCase):
         self.assertEqual(points("2026-06-15", "2026-09-30"), 750)
         self.assertEqual(points("2026-06-14", "2026-10-01"), 750)
         for date_open in (None, "2026-10-01"):
-            with self.assertRaises(HTTPException):
+            with self.assertRaises(InputError):
                 points(date_open, "2026-09-30")

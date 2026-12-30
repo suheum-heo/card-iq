@@ -225,7 +225,7 @@ class PublicReference(unittest.TestCase):
 
     def test_all_partner_balances(self):
         from app import Trip, travel
-        from fastapi import HTTPException
+        from errors import InputError
 
         partners = {
             "Marriott Bonvoy",
@@ -253,10 +253,10 @@ class PublicReference(unittest.TestCase):
                     if name.startswith("Chase"):
                         target["World of Hyatt"] = amount * 3 // 4
                     self.assertEqual(balances, target)
-            with self.assertRaises(HTTPException):
+            with self.assertRaises(InputError):
                 travel(Trip(card=name, points=2500))
             if name.startswith("Bilt"):
-                with self.assertRaises(HTTPException):
+                with self.assertRaises(InputError):
                     travel(Trip(card=name, points=1000))
                 self.assertEqual(len(travel(Trip(card=name, points=2000))), 7)
 

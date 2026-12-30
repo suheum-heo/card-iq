@@ -11,3 +11,16 @@ pages-dist/
 *.log
 guest-dist/
 .runtime/
+
+# Financial imports and exported reports
+*.[cC][sS][vV]
+*.[pP][dD][fF]
+*.[oO][fF][xX]
+*.[qQ][fF][xX]
+*.[qQ][iI][fF]
+*.[xX][lL][sS]*
+cardiq-comparison*.json
+cardiq-purchases*
+!/templates/statement.csv
+!/templates/rewards.csv
+!/validation/results.csv

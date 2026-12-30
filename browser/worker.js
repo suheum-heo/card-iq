@@ -3,7 +3,8 @@ async function boot() {
   const sources = Promise.all(
     [
       "optimizer_backend.py",
-      "app.py",
+      "engine.py",
+      "errors.py",
       "classification.py",
       "reconcile.py",
       "billing.py",
@@ -25,17 +26,7 @@ async function boot() {
   const py = await loadPyodide({
     indexURL: new URL("./runtime/", self.location.href).href,
   });
-  await Promise.all([
-    py.loadPackage([
-      "fastapi",
-      "python-dateutil",
-      "httpcore",
-      "h11",
-      "certifi",
-      "idna",
-      "typing-extensions",
-    ]),
-  ]);
+  await py.loadPackage(["pydantic", "python-dateutil"]);
   for (const [file, text] of await sources) py.FS.writeFile(file, text);
   py.runPython("from dispatch import invoke");
   return { py, invoke: py.globals.get("invoke") };

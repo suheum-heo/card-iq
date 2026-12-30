@@ -2,7 +2,7 @@ import csv, io
 from classification import classify
 from datetime import datetime
 from decimal import Decimal, InvalidOperation
-from fastapi import HTTPException
+from errors import InputError
 from pydantic import BaseModel, Field
 
 
@@ -33,7 +33,7 @@ def preview(upload: ImportFile):
         amount = column("amount", "transaction amount")
         debit = column("debit", "debit amount")
         if day is None or (amount is None and debit is None):
-            raise HTTPException(
+            raise InputError(
                 422, "Expected Date or Transaction Date and Amount or Debit columns."
             )
         for line in reader:
@@ -103,12 +103,12 @@ def preview(upload: ImportFile):
                 f"{dt.date()},{value:.2f},{category},{'Foreign' if foreign else 'US'},{merchant}"
             )
         if not 0 < len(rows) <= 500:
-            raise HTTPException(
+            raise InputError(
                 422,
                 "Expected 1–500 purchases. Check the sign convention and file size.",
             )
     except (ValueError, InvalidOperation, csv.Error, StopIteration):
-        raise HTTPException(
+        raise InputError(
             422, f"Invalid CSV, date or dollar amount near line {reader.line_num}."
         )
     return dict(rows=rows, skipped=skipped, unknown=unknown, review=review)

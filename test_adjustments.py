@@ -1,7 +1,7 @@
 """Synthetic posting-order and precision cases, independent of private data."""
 
 from unittest import TestCase
-from fastapi import HTTPException
+from errors import InputError
 from test_evidence import check
 
 USB = "U.S. Bank Altitude Connect"
@@ -16,7 +16,7 @@ class Adjustments(TestCase):
 2026-12-03,b,Sale,,Gas,50
 2026-12-04,r,Refund,a,,-80
 2026-12-05,c,Sale,,Gas,50"""
-        with self.assertRaises(HTTPException):
+        with self.assertRaises(InputError):
             check(text, USB, prior=950)
         posted = check(text, USB, prior=950, adjustment="posted")
         self.assertEqual([row["expected"] for row in posted["rows"]], [80, 50, 140])
@@ -69,7 +69,7 @@ class Adjustments(TestCase):
         rows = rows.replace("b,Sale,,Other,750", "b,Sale,,Other,1000")
         self.assertEqual(check(rows, BLUE)["housing"], 1750)
         self.assertEqual(check(rows.replace("11-05", "10-05"), BLUE)["housing"], 1750)
-        with self.assertRaises(HTTPException):
+        with self.assertRaises(InputError):
             check(rows, BLUE, billing={"flexible": True})
 
     def test_housing_return(self):
@@ -84,7 +84,7 @@ class Adjustments(TestCase):
             ],
             0,
         )
-        with self.assertRaises(HTTPException):
+        with self.assertRaises(InputError):
             check(rows.replace("Other,500", "Other,100"), BLUE)
 
     def test_freedom(self):
@@ -96,9 +96,9 @@ class Adjustments(TestCase):
         self.assertEqual(r["scenarios"][0]["matched"], 1)
         precise = check(csv, FREEDOM, freedom_points=True, rounding="hundredths")
         self.assertEqual((precise["total"], precise["matched"]), (7.5, 2))
-        with self.assertRaises(HTTPException):
+        with self.assertRaises(InputError):
             check(csv, USB, freedom_points=True)
-        with self.assertRaises(HTTPException):
+        with self.assertRaises(InputError):
             check(csv, FREEDOM)
 
     def test_separate_rounding(self):
@@ -122,7 +122,7 @@ class Adjustments(TestCase):
             )["housing"],
             0,
         )
-        with self.assertRaises(HTTPException):
+        with self.assertRaises(InputError):
             check(
                 rows.replace("-1000", "-900"),
                 BLUE,

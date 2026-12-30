@@ -1,5 +1,5 @@
 from unittest import TestCase
-from fastapi import HTTPException
+from errors import InputError
 from test_evidence import check
 
 HEADER = "Date,ID,Type,Original ID,Category,Amount,Bilt Cash Redeemed\n"
@@ -76,7 +76,7 @@ class CashReplay(TestCase):
                 (0, 300, 1200),
             )
         for value in ["30.03", "1.01", "-3"]:
-            with self.assertRaises(HTTPException):
+            with self.assertRaises(InputError):
                 run(SALE + value)
         self.assertEqual(run(SALE + "0")["housing"], 0)
 
@@ -113,5 +113,5 @@ class CashReplay(TestCase):
         r = check(csv + "1", "Bilt Blue", billing=b)
         self.assertEqual(r["cash_replay"]["balance"], 300)
         for invalid in ["", "-1", "1.001", "4.01"]:
-            with self.assertRaises(HTTPException):
+            with self.assertRaises(InputError):
                 check(csv + invalid, "Bilt Blue", billing=b)

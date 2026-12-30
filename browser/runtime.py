@@ -55,16 +55,7 @@ def include(name):
         include(dep)
 
 
-for name in [
-    "highspy",
-    "python-dateutil",
-    "fastapi",
-    "httpcore",
-    "h11",
-    "certifi",
-    "idna",
-    "typing-extensions",
-]:
+for name in ["highspy", "python-dateutil", "pydantic"]:
     include(name)
 with ThreadPoolExecutor(6) as pool:
     list(pool.map(lambda f: fetch(f, files[f]), files))

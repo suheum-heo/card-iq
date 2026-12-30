@@ -1,6 +1,6 @@
 import json
 import unittest
-from fastapi import HTTPException
+from errors import InputError
 from app import reconcile, Statement
 
 
@@ -42,7 +42,7 @@ class ReconciliationTests(unittest.TestCase):
 
     def test_do_not_double_count(self):
         for rewards in ["ID,Points\na,1\na,2", "ID,Points\na,55", "ID,Cash Back\na,2"]:
-            with self.assertRaises(HTTPException):
+            with self.assertRaises(InputError):
                 self.report(
                     "Date,Amount,ID,Points\n2026-12-05,10,a,55", rewards=rewards
                 )
@@ -92,5 +92,5 @@ class ReconciliationTests(unittest.TestCase):
         text = 'Date,Description,Amount,Category\n2026-05-08,"Cafe, Inc",5,Dining\n'
         rewards = 'Date,Merchant,Amount,Points\n05/08/2026,"CAFE, INC",-5,15'
         self.assertEqual(self.report(text, rewards=rewards)["matched"], 1)
-        with self.assertRaises(HTTPException):
+        with self.assertRaises(InputError):
             self.report(text + text.splitlines()[-1], rewards=rewards)

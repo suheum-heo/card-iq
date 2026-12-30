@@ -60,9 +60,9 @@ class PlannerTests(unittest.TestCase):
         self.assertEqual(
             next(r["points"] for r in best if r["path"][-1] == "World of Hyatt"), 750
         )
-        from fastapi import HTTPException
+        from errors import InputError
 
-        with self.assertRaises(HTTPException):
+        with self.assertRaises(InputError):
             travel(Trip(card="Bilt Blue", points=1000))
         self.assertEqual(
             len(travel(Trip(card="Bilt Blue", points=1000, elite=True))), 7
