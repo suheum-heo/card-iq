@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="482" viewBox="0 0 960 482" role="img" aria-labelledby="title description">
+  <title id="title">CardIQ architecture</title>
+  <desc id="description">React and TypeScript run a quick calculator using bundled card rules. The browser demo runs the shared Python engine in a Pyodide worker with HiGHS and stores wallets in session storage. The local app calls FastAPI with OR-Tools CP-SAT, PostgreSQL and Redis.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#707ca0"/></marker>
+    <style>
+      text {font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:17px;fill:#415270}
+      .title {font-size:20px;font-weight:650;fill:#101e3b}
+      .label {font-size:14px;font-weight:700;letter-spacing:1.5px;fill:#5041bd}
+      .line {stroke:#707ca0;stroke-width:2;fill:none;marker-end:url(#arrow)}
+      .box {fill:white;stroke:#d7dff2}
+    </style>
+  </defs>
+  <rect width="960" height="482" rx="22" fill="#f5f7ff"/>
+  <rect class="box" x="26" y="24" width="908" height="88" rx="14"/>
+  <text x="49" y="59" class="title">React + TypeScript</text>
+  <text x="49" y="87">Seven interactive workflows</text>
+  <path class="line" d="M340 68 H447"/>
+  <text x="478" y="59" class="title">Instant calculator</text>
+  <text x="478" y="87">Common purchases use bundled JSON rules</text>
+  <path class="line" d="M246 112 V148"/>
+  <path class="line" d="M246 130 H714 V148"/>
+  <rect x="26" y="151" width="440" height="110" rx="14" class="box"/>
+  <rect x="494" y="151" width="440" height="110" rx="14" class="box"/>
+  <text x="49" y="179" class="label">GITHUB PAGES</text>
+  <text x="49" y="211" class="title">Web Worker + Pyodide</text>
+  <text x="49" y="238">Wallets stay in browser session storage</text>
+  <text x="517" y="179" class="label">LOCAL APP</text>
+  <text x="517" y="211" class="title">FastAPI</text>
+  <text x="517" y="238">PostgreSQL wallets · Redis cache</text>
+  <path class="line" d="M246 261 V290"/>
+  <path class="line" d="M714 261 V290"/>
+  <rect x="26" y="293" width="908" height="82" rx="14" fill="#373099"/>
+  <g text-anchor="middle">
+    <text x="480" y="326" style="font-size:21px;font-weight:650;fill:white">Shared Python engine</text>
+    <text x="480" y="353" style="fill:#eeedff">Reward rules · Billing cycles · Reconciliation · Portfolio constraints</text>
+    <path class="line" d="M246 375 V404"/>
+    <path class="line" d="M714 375 V404"/>
+    <rect x="26" y="407" width="440" height="52" rx="12" class="box"/>
+    <rect x="494" y="407" width="440" height="52" rx="12" class="box"/>
+    <text x="246" y="440" class="title">HiGHS · WebAssembly</text>
+    <text x="714" y="440" class="title">Google OR-Tools · CP-SAT</text>
+  </g>
+</svg>
