@@ -1,0 +1,78 @@
+{
+  "https://creditcards.chase.com/cash-back-credit-cards/freedom/unlimited": {
+    "status": "Baseline",
+    "checked": "2026-12-29T15:11:56.881251+00:00"
+  },
+  "https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred": {
+    "status": "Baseline",
+    "checked": "2026-12-29T15:11:56.881265+00:00"
+  },
+  "https://creditcards.chase.com/travel-credit-cards/aer-lingus": {
+    "status": "Baseline",
+    "checked": "2026-12-29T15:11:56.881268+00:00"
+  },
+  "https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan": {
+    "status": "Baseline",
+    "checked": "2026-12-29T15:11:56.881270+00:00"
+  },
+  "https://creditcards.chase.com/travel-credit-cards/british-airways": {
+    "status": "Baseline",
+    "checked": "2026-12-29T15:11:56.881272+00:00"
+  },
+  "https://creditcards.chase.com/travel-credit-cards/iberia": {
+    "status": "Baseline",
+    "checked": "2026-12-29T15:11:56.881274+00:00"
+  },
+  "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier-select": {
+    "status": "Baseline",
+    "checked": "2026-12-29T15:11:56.881277+00:00"
+  },
+  "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold": {
+    "status": "Baseline",
+    "checked": "2026-12-29T15:11:56.881278+00:00"
+  },
+  "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bountiful": {
+    "status": "Baseline",
+    "checked": "2026-12-29T15:11:56.881279+00:00"
+  },
+  "https://creditcards.chase.com/travel-credit-cards/southwest/premier?iCELL=61FY": {
+    "status": "Baseline",
+    "checked": "2026-12-29T15:11:56.881280+00:00"
+  },
+  "https://creditcards.chase.com/travel-credit-cards/southwest/priority": {
+    "status": "Baseline",
+    "checked": "2026-12-29T15:11:56.881282+00:00"
+  },
+  "https://creditcards.chase.com/travel-credit-cards/united/club-infinite": {
+    "status": "Baseline",
+    "checked": "2026-12-29T15:11:56.881283+00:00"
+  },
+  "https://creditcards.chase.com/travel-credit-cards/united/united-explorer": {
+    "status": "Baseline",
+    "checked": "2026-12-29T15:11:56.881284+00:00"
+  },
+  "https://support.biltrewards.com/hc/en-us/articles/19086448638989-Bilt-s-Transfer-Partners": {
+    "status": "Unavailable",
+    "checked": "2026-12-29T15:11:56.881287+00:00"
+  },
+  "https://support.biltrewards.com/hc/en-us/articles/42897766682381-Bilt-Card-2-0-Program-Overview": {
+    "status": "Unavailable",
+    "checked": "2026-12-29T15:11:56.881288+00:00"
+  },
+  "https://www.capitalone.com/credit-cards/compare/": {
+    "status": "Baseline",
+    "checked": "2026-12-29T15:11:56.881289+00:00"
+  },
+  "https://www.chase.com/personal/credit-cards/education/basics/how-to-transfer-chase-ultimate-rewards-points": {
+    "status": "Unavailable",
+    "checked": "2026-12-29T15:11:56.881291+00:00"
+  },
+  "https://www.chase.com/sapphire-cards/personal/preferred": {
+    "status": "Baseline",
+    "checked": "2026-12-29T15:11:56.881292+00:00"
+  },
+  "https://www.usbank.com/credit-cards/altitude-connect-visa-signature-credit-card.html": {
+    "status": "Baseline",
+    "checked": "2026-12-29T15:11:56.881293+00:00"
+  }
+}

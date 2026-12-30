@@ -1,0 +1,49 @@
+{
+  "edges": {
+    "Chase Sapphire Preferred": {
+      "United MileagePlus": 1,
+      "Marriott Bonvoy": 1,
+      "World of Hyatt": 0.75,
+      "Virgin Atlantic Flying Club": 1,
+      "Flying Blue": 1,
+      "JetBlue TrueBlue": 1
+    },
+    "Bilt Blue": {
+      "United MileagePlus": 1,
+      "Marriott Bonvoy": 1,
+      "World of Hyatt": 1,
+      "Virgin Atlantic Flying Club": 1,
+      "Flying Blue": 1,
+      "JetBlue TrueBlue": 1
+    },
+    "Bilt Obsidian": {
+      "United MileagePlus": 1,
+      "Marriott Bonvoy": 1,
+      "World of Hyatt": 1,
+      "Virgin Atlantic Flying Club": 1,
+      "Flying Blue": 1,
+      "JetBlue TrueBlue": 1
+    },
+    "Bilt Palladium": {
+      "United MileagePlus": 1,
+      "Marriott Bonvoy": 1,
+      "World of Hyatt": 1,
+      "Virgin Atlantic Flying Club": 1,
+      "Flying Blue": 1,
+      "JetBlue TrueBlue": 1
+    }
+  },
+  "values": {
+    "United MileagePlus": 1.3,
+    "Marriott Bonvoy": 0.8,
+    "World of Hyatt": 1.8,
+    "Virgin Atlantic Flying Club": 1.4,
+    "Flying Blue": 1.3,
+    "JetBlue TrueBlue": 1.2
+  },
+  "sources": [
+    "https://www.chase.com/sapphire-cards/personal/preferred",
+    "https://support.biltrewards.com/hc/en-us/articles/19086448638989-Bilt-s-Transfer-Partners",
+    "https://www.chase.com/personal/credit-cards/education/basics/how-to-transfer-chase-ultimate-rewards-points"
+  ]
+}
