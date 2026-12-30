@@ -1,82 +1,23 @@
+from typing import Annotated
 from dateutil.relativedelta import relativedelta
-from datetime import datetime, timezone
-import sys
-
-if sys.platform != "emscripten":
-    import monitor
 from billing import Billing, Offer, cap_key
-from contextlib import asynccontextmanager
-import asyncio
-from imports import preview
 from reconcile import Statement, compare_statement
-from fastapi.responses import JSONResponse
 import csv
 from planning import optimize, routes, graph
-
-if sys.platform == "emscripten":
-
-    def cached(payload, compute):
-        return compute()
-
-else:
-    from storage import cached, wallets, save_wallet
 import json
 from datetime import date
 from decimal import Decimal as D, ROUND_HALF_UP
-from fastapi import FastAPI, Query, HTTPException
-from typing import Annotated
-from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, model_validator
 
 from classification import MCC, classify, excluded
 from pydantic import PrivateAttr
+from errors import InputError
 
 
-async def daily():
-    while True:
-        data = monitor.read()
-        latest = max(
-            (item["checked"] for item in data.values()),
-            default="2000-01-01T00:00:00+00:00",
-        )
-        delay = (
-            86400
-            - (
-                datetime.now(timezone.utc) - datetime.fromisoformat(latest)
-            ).total_seconds()
-        )
-        await asyncio.sleep(max(0, delay))
-        try:
-            await asyncio.to_thread(monitor.scan)
-        except OSError:
-            await asyncio.sleep(3600)
+def uncached(key, compute):
+    return compute()
 
 
-@asynccontextmanager
-async def lifespan(app):
-    task = asyncio.create_task(daily())
-    try:
-        yield
-    finally:
-        task.cancel()
-
-
-app = FastAPI(lifespan=lifespan)
-
-
-@app.get("/api/reviews")
-def reviews():
-    return {
-        k: {
-            key: v
-            for key, v in item.items()
-            if key in ("status", "added", "removed", "checked")
-        }
-        for k, item in monitor.read().items()
-    }
-
-
-app.post("/api/import")(preview)
 with open("cards.json") as f:
     cards = json.load(f, parse_float=D)
 
@@ -188,7 +129,6 @@ def evaluate(card, p):
     )
 
 
-@app.post("/api/compare")
 def compare(p: Purchase):
     return sorted(
         [evaluate(c, p) for c in cards if p.opened.get(c["name"], date.min) <= p.day],
@@ -196,18 +136,14 @@ def compare(p: Purchase):
     )
 
 
-@app.get("/api/cards")
 def wallet():
     return cards
 
 
-@app.post("/api/simulate")
-def simulate(
-    history: list[Purchase], included: Annotated[list[str] | None, Query()] = None
-):
+def simulate(history: list[Purchase], included: list[str] | None = None):
     pool = [c for c in cards if not included or c["name"] in included]
     if not pool:
-        raise HTTPException(422, "Select cards")
+        raise InputError(422, "Select cards")
     results = []
     for fixed in [None, *pool]:
         spent = {}
@@ -236,7 +172,7 @@ def simulate(
                 if fixed:
                     total = None
                     break
-                raise HTTPException(422, "No selected card was open for this purchase.")
+                raise InputError(422, "No selected card was open for this purchase.")
             winner, key = max(choices, key=lambda pair: pair[0]["net"])
             total += winner["net"]
             if winner["cap"] is not None or winner["credit"]:
@@ -254,19 +190,16 @@ def simulate(
 cards_by_name = {c["name"]: c for c in cards}
 
 
-@app.post("/api/reconcile")
 def reconcile(s: Statement):
     if s.card not in cards_by_name:
-        raise HTTPException(422, "Select a catalog card.")
+        raise InputError(422, "Select a catalog card.")
     try:
         report = compare_statement(s, cards_by_name[s.card], Purchase, evaluate)
     except (ValueError, csv.Error) as exc:
-        raise HTTPException(422, str(exc)) from None
-    return JSONResponse(report, headers={"Cache-Control": "no-store"})
+        raise InputError(422, str(exc)) from None
+    return report
 
 
-if sys.platform != "emscripten":
-    app.get("/api/wallets")(wallets)
 Value = Annotated[D, Field(gt=0, le=100, decimal_places=2)]
 
 
@@ -293,14 +226,14 @@ class Plan(BaseModel):
             and any(p.category == "Rent" for p in self.history)
             and not any(n.startswith("Bilt ") for n in self.cards)
         ):
-            raise HTTPException(
+            raise InputError(
                 422, "Select a Bilt card or disable the Bilt-only housing setting."
             )
         if (
             len(set(self.cards)) != len(self.cards)
             or not set(self.cards) <= cards_by_name.keys()
         ):
-            raise HTTPException(422, "Choose valid cards.")
+            raise InputError(422, "Choose valid cards.")
         return [c for c in cards if c["name"] in self.cards]
 
 
@@ -309,19 +242,10 @@ class Saved(Plan):
     version: int = Field(default=0, ge=0)
 
 
-@app.put("/api/wallets")
-def save(s: Saved):
-    s.candidates()
-    return save_wallet(
-        s.name, s.version, s.model_dump(mode="json", exclude={"name", "version"})
-    )
-
-
-@app.post("/api/optimize")
-def plan(s: Plan):
+def plan(s: Plan, cached=uncached):
     selected = s.candidates()
     if len({p.day.year for p in s.history}) != 1:
-        raise HTTPException(422, "Use purchases from one calendar year.")
+        raise InputError(422, "Use purchases from one calendar year.")
     return cached(
         "v4" + str(selected) + s.model_dump_json(),
         lambda: optimize(
@@ -338,14 +262,13 @@ def plan(s: Plan):
     )
 
 
-@app.post("/api/insights")
-def insights(s: Plan):
+def insights(s: Plan, cached=uncached):
     pool = s.candidates()
     rows = sorted(s.history, key=lambda p: p.day)
     if len({p.day.year for p in rows}) != 1:
-        raise HTTPException(422, "Use one calendar year of purchases.")
+        raise InputError(422, "Use one calendar year of purchases.")
     if sum(n.startswith("Bilt ") for n in s.cards) > 1:
-        raise HTTPException(422, "Select only the Bilt account you hold for Insights.")
+        raise InputError(422, "Select only the Bilt account you hold for Insights.")
 
     def solve(mode, options, limit):
         return optimize(
@@ -407,7 +330,7 @@ def insights(s: Plan):
                     add = dict(name=next(iter(names - set(s.cards))), delta=delta)
                 if mode == "drop" and delta > 0:
                     drop = dict(name=next(iter(set(s.cards) - names)), delta=delta)
-            except HTTPException:
+            except InputError:
                 warnings.append(mode + " scenario unavailable")
         return dict(
             optimal=current["optimal"] and not warnings,
@@ -421,7 +344,6 @@ def insights(s: Plan):
     return cached("insights4" + str(cards) + s.model_dump_json(), compute)
 
 
-@app.get("/api/travel")
 def partners():
     return graph
 
@@ -435,14 +357,9 @@ class Trip(BaseModel):
     values: dict[str, Value] = {}
 
 
-@app.post("/api/travel")
 def travel(t: Trip):
     if t.card not in cards_by_name or cards_by_name[t.card].get("cash"):
-        raise HTTPException(422, "Select a points card.")
+        raise InputError(422, "Select a points card.")
     return routes(
         cards_by_name[t.card], t.points, t.values, t.elite, t.opened, t.transfer
     )
-
-
-if sys.platform != "emscripten":
-    app.mount("/", StaticFiles(directory="dist", html=True, check_dir=False))

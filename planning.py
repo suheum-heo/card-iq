@@ -4,7 +4,7 @@ from dateutil.relativedelta import relativedelta
 from datetime import date
 from billing import Billing, housing, targeted, cap_key
 from optimizer_backend import cp_model
-from fastapi import HTTPException
+from errors import InputError
 
 with open("travel.json") as f:
     graph = json.load(f, parse_float=D)
@@ -12,20 +12,20 @@ with open("travel.json") as f:
 
 def routes(card, points, values, elite=False, opened=None, transfer=None):
     if transfer and opened and transfer < opened:
-        raise HTTPException(422, "Transfer predates account opening.")
+        raise InputError(422, "Transfer predates account opening.")
     legacy_hyatt = (
         card["name"] == "Chase Sapphire Preferred"
         and transfer
         and transfer <= date(2026, 9, 30)
     )
     if legacy_hyatt and not opened:
-        raise HTTPException(
+        raise InputError(
             422,
             "Enter the Sapphire opening date in My wallet for historical transfers.",
         )
     minimum = 2000 if card["name"].startswith("Bilt ") and not elite else 1000
     if card["name"] in graph["edges"] and (points < minimum or points % 1000):
-        raise HTTPException(
+        raise InputError(
             422, f"Enter at least {minimum:,} points in multiples of 1,000."
         )
 
@@ -64,7 +64,7 @@ def optimize(
     cycles = []
     owned = set(owned or [])
     if all(opened.get(c["name"], date.min) > rows[0].day for c in cards):
-        raise HTTPException(422, "No selected card was open for the earliest purchase.")
+        raise InputError(422, "No selected card was open for the earliest purchase.")
 
     model = cp_model.CpModel()
     assignments = [[] for p in rows]
@@ -236,7 +236,7 @@ def optimize(
     solver.parameters.num_search_workers = 4
     status = solver.solve(model)
     if status not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
-        raise HTTPException(
+        raise InputError(
             422, "No allocation found within five seconds. Try fewer purchases."
         )
     return dict(
