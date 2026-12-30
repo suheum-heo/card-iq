@@ -1,6 +1,9 @@
 from dateutil.relativedelta import relativedelta
 from datetime import datetime, timezone
-import monitor
+import sys
+
+if sys.platform != "emscripten":
+    import monitor
 from billing import Billing, Offer, cap_key
 from contextlib import asynccontextmanager
 import asyncio
@@ -9,7 +12,14 @@ from reconcile import Statement, compare_statement
 from fastapi.responses import JSONResponse
 import csv
 from planning import optimize, routes, graph
-from storage import cached, wallets, save_wallet
+
+if sys.platform == "emscripten":
+
+    def cached(payload, compute):
+        return compute()
+
+else:
+    from storage import cached, wallets, save_wallet
 import json
 from datetime import date
 from decimal import Decimal as D, ROUND_HALF_UP
@@ -255,7 +265,8 @@ def reconcile(s: Statement):
     return JSONResponse(report, headers={"Cache-Control": "no-store"})
 
 
-app.get("/api/wallets")(wallets)
+if sys.platform != "emscripten":
+    app.get("/api/wallets")(wallets)
 Value = Annotated[D, Field(gt=0, le=100, decimal_places=2)]
 
 
@@ -433,4 +444,5 @@ def travel(t: Trip):
     )
 
 
-app.mount("/", StaticFiles(directory="dist", html=True, check_dir=False))
+if sys.platform != "emscripten":
+    app.mount("/", StaticFiles(directory="dist", html=True, check_dir=False))

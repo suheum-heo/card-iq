@@ -3,7 +3,7 @@ from decimal import Decimal as D, ROUND_HALF_UP
 from dateutil.relativedelta import relativedelta
 from datetime import date
 from billing import Billing, housing, targeted, cap_key
-from ortools.sat.python import cp_model
+from optimizer_backend import cp_model
 from fastapi import HTTPException
 
 with open("travel.json") as f:

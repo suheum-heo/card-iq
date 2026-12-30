@@ -1,3 +1,4 @@
+import { request, guest } from "./guest";
 import React, { useState } from "react";
 type Card = { name: string; cash?: boolean; rewardLabel?: string };
 type CheckRow = {
@@ -139,7 +140,7 @@ export function StatementCheck({
     reset();
     wait(true);
     try {
-      const res = await fetch("/api/reconcile", {
+      const res = await request("/api/reconcile", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -183,9 +184,10 @@ export function StatementCheck({
       <section>
         <h2>Statement inputs</h2>
         <p>
-          One card, up to 62 days between postings. Remove account numbers and
-          personal identifiers. These files stay local and aren’t saved to your
-          wallet.
+          One card, up to 62 days between postings.{" "}
+          {guest
+            ? "Use fictional records only. Checks run in this browser."
+            : "Remove account numbers and personal identifiers. These files stay local and aren’t saved to your wallet."}
         </p>
         <form key={String(demo)} onSubmit={run} onChange={reset}>
           <fieldset disabled={busy}>

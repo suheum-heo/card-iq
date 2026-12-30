@@ -1,7 +1,8 @@
 {
   "scripts": {
     "build": "tsc --noEmit --jsx react-jsx --moduleResolution bundler --module esnext --target es2022 --skipLibCheck main.tsx && vite build",
-    "pages": "npm run build -- --mode portfolio --base ./ --outDir pages-dist && python3 export_demo.py"
+    "pages": "npm run build -- --mode portfolio --base ./ --outDir pages-dist && python3 export_demo.py",
+    "guest": "npm run build -- --mode guest --base ./ --outDir guest-dist && python3 browser/runtime.py && python3 browser/build.py"
   },
   "dependencies": {
     "@types/react": "^19.3.4",

@@ -9,3 +9,5 @@ private-statements/
 .DS_Store
 pages-dist/
 *.log
+guest-dist/
+.runtime/

@@ -1,3 +1,4 @@
+import { request, guest, sampleHistory, sampleBank, walletKey } from "./guest";
 import { demo, repo, snapshot, choices, examples, estimate } from "./demo";
 import { StatementCheck } from "./StatementCheck";
 import React from "react";
@@ -159,7 +160,7 @@ function parse(history: string): Entry[] {
     });
 }
 async function api(path: string, body?: unknown, method = "POST") {
-  const r = await fetch(
+  const r = await request(
     "/api/" + path,
     body
       ? {
@@ -1121,7 +1122,7 @@ function WalletView({ filter }: { filter: string }) {
     >
   >([]);
   useEffect(() => {
-    fetch("/api/cards")
+    request("/api/cards")
       .then((r) => r.json())
       .then(setCards)
       .catch(() => setCards([]));
@@ -1133,11 +1134,13 @@ function WalletView({ filter }: { filter: string }) {
       </h2>
       <details>
         <summary>
-          <b>Daily source checks</b>
+          <b>{guest ? "Source check snapshot" : "Daily source checks"}</b>
         </summary>
         <article>
-          Public pages are checked while CardIQ runs. Changes require manual
-          review. A stable signal does not guarantee identical terms.
+          {guest
+            ? "Showing the last recorded checks. Run locally for scheduled checks."
+            : "Public pages are checked while CardIQ runs. Changes require manual review."}{" "}
+          A stable signal does not guarantee identical terms.
           {Object.entries(review).map(([url, r]) => (
             <p className="cycle" key={url}>
               <a href={url} target="_blank" rel="noreferrer">
@@ -1237,8 +1240,22 @@ function Importer({ apply }: { apply: (v: string) => void }) {
       </summary>
       <article>
         <p>
-          Use a USD export with Date and Amount or Debit columns. The local
-          server reads the file for preview. Remove account numbers first.
+          {guest ? (
+            <>
+              Preview runs in this browser. Use fictional data only.{" "}
+              <a
+                download="sample-bank.csv"
+                href={
+                  "data:text/csv;charset=utf-8," +
+                  encodeURIComponent(sampleBank)
+                }
+              >
+                Download sample CSV
+              </a>
+            </>
+          ) : (
+            "Use a USD export with Date and Amount or Debit columns. The local server reads the file for preview. Remove account numbers first."
+          )}
         </p>
         <form
           onChange={() => {
@@ -1341,7 +1358,7 @@ function Simulator({
         opened,
         valuations: values,
       }));
-      const res = await fetch(
+      const res = await request(
         "/api/simulate?" +
           new URLSearchParams(included.map((n) => ["included", n])),
         {
@@ -1354,7 +1371,7 @@ function Simulator({
       setResult(await res.json());
       report("");
     } catch {
-      report("Simulation failed. Check the rows and server connection.");
+      report("Simulation failed. Check the purchase rows and selected cards.");
     }
   }
   return (
@@ -1406,7 +1423,9 @@ function Simulator({
 }
 function App() {
   const [history, edit] = useState(
-    "2026-01-04,150,Dining,US\n2026-01-10,1200,Groceries,US\n2026-02-01,600,Groceries,US\n2026-04-12,250,Travel,Foreign",
+    guest
+      ? sampleHistory
+      : "2026-01-04,150,Dining,US\n2026-01-10,1200,Groceries,US\n2026-02-01,600,Groceries,US\n2026-04-12,250,Travel,Foreign",
   );
 
   const [tab, switchTab] = useState("Calculator");
@@ -1455,6 +1474,14 @@ function App() {
         }));
       })
       .catch((e) => notify(String(e)));
+    if (guest) {
+      try {
+        setSaved(JSON.parse(sessionStorage.getItem(walletKey) || "[]"));
+      } catch {
+        notify("Wallet saves require browser session storage.");
+      }
+      return;
+    }
     api("wallets")
       .then(setSaved)
       .catch((e) => notify(String(e)));
@@ -1492,12 +1519,20 @@ function App() {
   }
   async function persist() {
     try {
-      const w: Saved = await api(
-        "wallets",
-        { ...settings, name: name.trim(), version, history: parse(history) },
-        "PUT",
-      );
-      setSaved([...saved.filter((x) => x.name !== w.name), w]);
+      const draft = {
+        ...settings,
+        name: name.trim(),
+        version,
+        history: parse(history),
+      };
+      if (guest && !version && saved.some((w) => w.name === draft.name))
+        throw Error("Choose a unique wallet name.");
+      const w: Saved = guest
+        ? await api("validate-wallet", { ...draft, version: version + 1 })
+        : await api("wallets", draft, "PUT");
+      const next = [...saved.filter((x) => x.name !== w.name), w];
+      if (guest) sessionStorage.setItem(walletKey, JSON.stringify(next));
+      setSaved(next);
       rename(w.name);
       rev(w.version);
       notify("Saved " + w.name + " · " + w.history.length + " purchases");
@@ -1520,8 +1555,12 @@ function App() {
       return;
     }
     const controller = new AbortController();
-    msg("Calculating…");
-    fetch("/api/compare", {
+    msg(
+      guest && !catalog.length
+        ? "Starting the in-browser Python engine…"
+        : "Calculating…",
+    );
+    request("/api/compare", {
       method: "POST",
       signal: controller.signal,
       headers: { "Content-Type": "application/json" },
@@ -1536,7 +1575,9 @@ function App() {
       .then(async (res) => {
         if (!res.ok) {
           msg(
-            "Check the date and amounts. Use up to two decimal places and a positive purchase amount.",
+            res.status >= 500
+              ? "Browser engine could not start. Reload and try again."
+              : "Check the date and amounts. Use up to two decimal places and a positive purchase amount.",
           );
           return;
         }
@@ -1600,6 +1641,31 @@ function App() {
         </nav>
       </header>
       <main>
+        {guest && (
+          <div className="guest">
+            <b>Interactive demo</b>
+            <div>
+              Fictional data · Use sample records only. Saves last in this tab.
+            </div>
+            <a href={repo} target="_blank" rel="noreferrer">
+              Source ↗
+            </a>
+            <button
+              onClick={() => {
+                if (
+                  confirm(
+                    "Reset sample purchases and clear this tab’s saved wallets?",
+                  )
+                ) {
+                  sessionStorage.removeItem(walletKey);
+                  location.reload();
+                }
+              }}
+            >
+              Reset demo
+            </button>
+          </div>
+        )}
         <h1>
           {tab === "Calculator"
             ? "Rewards calculator"
@@ -1648,7 +1714,8 @@ function App() {
               <h2>Saved wallets</h2>
               <p>
                 Save selected cards, valuations, portfolio settings and
-                Simulator history locally. Loading replaces current inputs.
+                Simulator history {guest ? "in this browser tab" : "locally"}.
+                Loading replaces current inputs.
               </p>
               <label>
                 Load wallet

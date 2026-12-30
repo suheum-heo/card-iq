@@ -1,6 +1,6 @@
 # CardIQ
 
-[Try the calculator](https://suheum-heo.github.io/card-iq/) · [Validation report](validation/REPORT.md) · [Card catalog](CATALOG.md)
+[Try the full app](https://suheum-heo.github.io/card-iq/) · [Validation report](validation/REPORT.md) · [Card catalog](CATALOG.md)
 
 CardIQ compares credit card rewards for one purchase and optimizes a year of spending across a wallet. A card that wins on dinner tonight may use up a bonus cap that would save more on a later purchase.
 
@@ -13,7 +13,20 @@ CardIQ compares credit card rewards for one purchase and optimizes a year of spe
 - **Reconciliation** — Match CSV purchases to recorded rewards, trace refunds and compare alternative rounding methods. PostgreSQL stores local wallet snapshots. Redis caches planning results.
 - **Validation** — 67 automated tests and 130 public rate cases across 30 cards. The report distinguishes issuer examples from rate-derived and synthetic tests. These checks do not establish real-world posting accuracy.
 
-The GitHub Pages demo uses a static export of eligible purchase rates for eight categories. It calculates locally in the browser without a wallet database or file uploads. The full React and Python app runs on localhost. Keep its single-user API private.
+## Try it without signing in
+
+The [live demo](https://suheum-heo.github.io/card-iq/) opens with a fictional four-card wallet and 15 purchases. Try **Portfolio → Optimize portfolio**, then **Insights → Analyze year** to compare the recorded choices with the suggested allocation. **Statements → Load synthetic example → Check rewards** shows a mismatch and an unchecked purchase. **Reset demo** clears the tab’s wallet saves and reloads the sample data.
+
+The browser build runs the Python rules in a Web Worker using [Pyodide](https://github.com/pyodide/pyodide/tree/0.29.3). It loads [HiGHS](https://github.com/ERGO-Code/HiGHS) for mixed-integer optimization on demand. The first load can take a few seconds. [Try the lightweight calculator](https://suheum-heo.github.io/card-iq/lite/) for a smaller download.
+
+| Capability | GitHub Pages | Local app |
+| --- | --- | --- |
+| Rewards, imports, statements and transfers | Python in the browser | Python via FastAPI |
+| Portfolio and insights | HiGHS adapter, integer solution checks | OR-Tools CP-SAT |
+| Wallet snapshots | Tab-scoped session storage | PostgreSQL |
+| Issuer monitoring | Public review snapshot | Daily checks while running |
+
+Both builds use the same planning rules. Tied allocations and time-limited solutions can differ. The demo sends no financial data to an API. Use fictional records only. Keep the local single-user API private.
 
 ## Run locally
 
@@ -106,6 +119,10 @@ The [issuer validation report](validation/REPORT.md) links to all 30 products an
 
 Run `.venv/bin/python -m validation.report` to run the full offline suite and generate local results. Add `--live` to send simulated purchases to the running localhost server. Neither mode sends purchases to issuers. Use `node check-statements.mjs` for Chrome verification of the statement screen including the REI and Capital One Entertainment cases.
 
-## Build the standalone demo
+## Build the full browser demo
+
+After installing Node dependencies, run `npm run guest` with Python 3 and curl on PATH. The build downloads a pinned WebAssembly runtime and verifies dependency hashes. Serve with `python3 -m http.server 8140 --bind 127.0.0.1 -d guest-dist`. Run `node check-guest.mjs` to exercise all tabs, wallet isolation and 130 cases. Pass the live URL as its first argument to test a deployment. Publish only the generated guest-dist files. The lite calculator can be served in the lite subdirectory.
+
+## Build the lightweight calculator
 
 Activate the Python virtual environment and run `npm run pages`. Serve the generated directory with `python -m http.server 8138 --bind 127.0.0.1 -d pages-dist` and run `node check-demo.mjs` in another terminal. Only the contents of pages-dist belong on GitHub Pages.

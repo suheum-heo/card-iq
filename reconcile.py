@@ -519,7 +519,7 @@ def compare_statement(s, card, Purchase, evaluate):
     restored_cash = expired = 0
     if bilt and (s.billing.flexible or any(p.category == "Rent" for p, *_ in raw_rows)):
         from billing import housing as compute_housing
-        from ortools.sat.python import cp_model
+        from optimizer_backend import cp_model
 
         s.billing.check_opening(first)
         cash_report = replay_cash(
