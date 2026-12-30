@@ -15,9 +15,11 @@ sh services.sh
 .venv/bin/uvicorn app:app --port 8134
 ```
 
-Open http://127.0.0.1:8134 or /docs for the API. Rebuild after frontend edits. Run .venv/bin/python -m unittest for engine tests and node check.mjs with Chrome installed and the server running for the browser smoke test.
+Open http://127.0.0.1:8134 or /docs for the API. Rebuild after frontend edits. Run .venv/bin/python -m unittest for engine tests and node check.mjs with Chrome installed and the server running for the browser smoke test. The test intercepts wallet reads and writes in memory. It checks the interface without creating a PostgreSQL wallet.
 
-Edit cards.json and restart the server to update the issuer snapshot. Use unique names. Base and rate are points per USD or percentage points for cash cards (cash uses cpp 1). cpp means cents per point. fee is a percentage on foreign purchases. The first matching category rule wins. Optional quarter is 1–4 and repeats yearly. Exclusions match trimmed merchant names ignoring case. A cap defaults to quarterly. A shared pool can reset annually by calendar year or account anniversary. Use one capped rule per category per card. The calculator assumes equal prior qualifying spend across cards.
+Keep the unauthenticated API on loopback. Store statements and private exports outside the repository. The ignore rules cover common statement formats and generated reports, but cannot identify sensitive content in arbitrary files.
+
+Edit cards.json and restart the server to update the issuer snapshot. Use unique names. Base and rate are points per USD or percentage points for cash cards (cash uses cpp 1). cpp means cents per point. fee is a percentage on foreign purchases. The first matching category rule wins. Optional quarter is 1–4 and repeats yearly. [Merchant classification](../classification.py) normalizes names and matches known aliases against the entire normalized string before applying brand exclusions. A recognized category takes priority over an MCC, which takes priority over merchant hints. A cap defaults to quarterly. A shared pool can reset annually by calendar year or account anniversary. Use one capped rule per category per card. The calculator assumes equal prior qualifying spend across cards.
 
 Simulations accept unquoted comma-separated rows with ISO date, positive USD amount, category (use the exact labels from Calculator), US or Foreign, optional merchant and optional exact card name. Use an empty merchant field before a card name when needed. Transactions run in date order with input order breaking ties. Only the chosen card consumes its cap. Equal net values favor file order. The greedy strategy does not plan future purchases. Rewards and fees round separately to cents, half up. Unsaved inputs reset on reload.
 
@@ -102,3 +104,14 @@ Run `node check-tour.mjs` to test both viewport sizes and `node measure-load.mjs
 ## Build the lightweight calculator
 
 Activate the Python virtual environment and run `npm run pages`. Serve the generated directory with `python -m http.server 8138 --bind 127.0.0.1 -d pages-dist` and run `node check-demo.mjs` in another terminal. The public demo serves this build under the lite subdirectory.
+
+## Verify the browser build
+
+[CI](../.github/workflows/ci.yml) runs on pushes to main, pull requests and a weekly schedule. It installs dependencies, tests Python, compares calculator results, runs the browser and tour checks, and audits the wheels copied into the demo. To repeat the package check after building, run the following with pipx installed.
+
+```sh
+python3 browser/inventory.py > .runtime/requirements.txt
+pipx run pip-audit --no-deps --disable-pip -r .runtime/requirements.txt
+```
+
+The wheel scan excludes the WebAssembly runtime itself. Review its pinned version and hashes in [browser/runtime.py](../browser/runtime.py) when upgrading. A manual review flag means the monitor could not extract enough terms to compare. Open the issuer link to review it directly.

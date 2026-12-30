@@ -1,10 +1,12 @@
 # CardIQ · Credit card rewards optimizer
 
+[![CI](https://github.com/suheum-heo/card-iq/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/suheum-heo/card-iq/actions/workflows/ci.yml)
+
 **[Start the interactive walkthrough →](https://suheum-heo.github.io/card-iq/?tour=1)**   ·   [Open the app](https://suheum-heo.github.io/card-iq/)   ·   [Validation report](validation/REPORT.md)   ·   [Developer guide](docs/guide.md)
 
 CardIQ answers two questions. Which card should you use today? And how much more could you earn by planning a year of purchases around spending caps, fees and credits?
 
-In the fictional demo, **reassigning 15 purchases across the same four cards increased estimated annual net rewards from &#36;132.52 to &#36;280.74**. The **&#36;148.22** difference comes entirely from card selection. Spending stays at &#36;6,993.72.
+In the fictional demo, **reassigning 15 purchases across the same four cards increased estimated annual net rewards from &#36;132.52 to &#36;280.74**. The **&#36;148.22 simulated net improvement** comes from card selection under the sample assumptions. Spending stays at &#36;6,993.72.
 
 [![CardIQ annual insights showing the original and optimized allocations for the same purchases](docs/images/insights.png)](https://suheum-heo.github.io/card-iq/?tour=1)
 
@@ -29,7 +31,7 @@ The local app uses PostgreSQL for persistent wallets, Redis for cached plans and
 
 | Problem | Implementation |
 | --- | --- |
-| **A purchase can cross a cap.** Only part of the charge earns the bonus rate. | [The rules engine](app.py) splits eligible spend from base-rate spend. [Billing logic](billing.py) tracks shared caps and resets by quarter, calendar year or account anniversary. |
+| **A purchase can cross a cap.** Only part of the charge earns the bonus rate. | [The rules engine](engine.py) splits eligible spend from base-rate spend. [Billing logic](billing.py) tracks shared caps and resets by quarter, calendar year or account anniversary. |
 | **The best card today can be a poor choice for the year.** A purchase can consume a limited bonus or help meet a welcome threshold. | [The optimizer](planning.py) assigns each purchase to one eligible card, constrains wallet size and maximizes net value after fees, credits and bonuses. The simulator provides a chronological greedy comparison. |
 | **The same model needs to run in a browser.** The local CP-SAT solver depends on native libraries. | [A HiGHS adapter](browser/solver.py) converts conditional constraints and integer operations to a mixed-integer model, then checks the returned solution against the integer constraints before displaying it. |
 | **A refund can arrive after an award expires.** Adding the entire redemption back can overstate the balance. | [Cash replay](cash_replay.py) tracks the original expiration of each redeemed amount. [Reconciliation](reconcile.py) separates restored and forfeited balances and exposes uncertain partial-return assumptions. |
