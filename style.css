@@ -953,3 +953,153 @@ dialog::backdrop {
     height: auto;
   }
 }
+
+.guest .tour-start,
+.guide .primary {
+  background: var(--purple);
+  border-color: var(--purple);
+  color: white;
+  box-shadow: 0 3px 8px #4238c824;
+}
+.guest .tour-start:hover,
+.guide .primary:hover {
+  background: #4333c8;
+}
+.guest .tour-start svg,
+.guide .primary svg {
+  color: inherit;
+  width: 15px;
+}
+.guide {
+  position: sticky;
+  top: 10px;
+  z-index: 5;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 22px 20px;
+  margin-top: 18px;
+  border: 1px solid #d5d5fb;
+  border-radius: 18px;
+  background: linear-gradient(108deg, #f2f1ff, #fff 90%);
+  box-shadow: 0 8px 20px -12px #29378445;
+}
+.guide:focus {
+  outline: none;
+}
+.guide-step {
+  font-size: 12px;
+  font-weight: 650;
+  color: #493bc4;
+  margin-bottom: 4px;
+}
+.guide-copy b {
+  font-size: 19px;
+  letter-spacing: -0.03em;
+}
+.guide-copy p {
+  margin-top: 3px;
+  font-size: 14px;
+}
+.guide-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-left: auto;
+}
+.guide-actions button {
+  margin: 0;
+  white-space: nowrap;
+}
+.guide-actions button:last-child {
+  padding: 0 8px;
+  background: transparent;
+  border-color: transparent;
+}
+.guide-actions button:last-child:hover {
+  background: #ecedfb;
+}
+.guide-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  background: var(--purple);
+  height: 3px;
+}
+.touring main > h1 {
+  font-size: 28px;
+  margin-top: 22px;
+}
+.touring main > h1 + p {
+  display: none;
+}
+.touring .grid {
+  margin-top: 16px;
+}
+.touring main {
+  scroll-padding-top: 150px;
+}
+.touring main :is(input, summary, select, textarea, button) {
+  scroll-margin-top: 150px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .guide-progress {
+    transition: width 0.26s ease-out;
+  }
+}
+@media (max-width: 970px) {
+  .touring .grid > section:nth-child(2) {
+    order: -1;
+  }
+  .touring .grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+@media (max-width: 760px) {
+  .guide {
+    align-items: start;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 14px;
+    top: 4px;
+  }
+  .guide-copy b {
+    font-size: 16px;
+  }
+  .guide-copy p {
+    font-size: 13px;
+  }
+  .guide-actions {
+    margin: 0;
+    width: 100%;
+  }
+  .guide-actions button {
+    height: 35px;
+  }
+  .guide-actions button:last-child {
+    margin-left: auto;
+  }
+  .touring main :is(input, summary, select, textarea, button) {
+    scroll-margin-top: 210px;
+  }
+  .guest > b {
+    display: none;
+  }
+}
+@media (max-height: 560px) {
+  .guide {
+    position: relative;
+    top: 0;
+  }
+}
+@media (max-width: 620px) {
+  .calculator details summary .art b {
+    font-size: 5px;
+  }
+  .touring .calculator .best article {
+    font-size: 13px;
+  }
+}

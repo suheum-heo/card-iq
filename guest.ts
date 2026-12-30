@@ -30,6 +30,7 @@ export function request(
   options: RequestInit = {},
 ): Promise<Response> {
   if (!guest) return fetch(path, options);
+  if (path === "/api/cards") return Promise.resolve(Response.json(guestCards));
   if (!worker) {
     worker = new Worker("./worker.js");
     worker.onmessage = ({ data: { id, result } }) => {
@@ -62,4 +63,68 @@ export function request(
     );
     worker!.postMessage({ id, path: path.slice(5), body: options.body || "" });
   });
+}
+
+import catalog from "./cards.json";
+import { estimate } from "./demo";
+type Rule = {
+  category: string;
+  rate: number;
+  since?: string;
+  through?: string;
+  after?: number;
+  cap?: number;
+  quarter?: number;
+};
+export const guestCards = guest ? catalog : [];
+// Keep the common calculator path independent of the WebAssembly runtime.
+// Classification, hotel credits and account elections stay in Python.
+export function quickQuote(
+  p: {
+    day: string;
+    category: string;
+    merchant: string;
+    amount: string;
+    spent: string;
+    foreign: boolean;
+  },
+  values: Record<string, number>,
+  opened: Record<string, string>,
+  grocery: boolean,
+) {
+  if (
+    !guest ||
+    grocery ||
+    p.merchant ||
+    ["Auto", "Chase hotel"].includes(p.category) ||
+    !/^([1-9]\d{3})-\d\d-\d\d$/.test(p.day)
+  )
+    return null;
+  const cards = guestCards
+    .filter((c) => !opened[c.name] || opened[c.name] <= p.day)
+    .map((c) => {
+      const rule: Rule | undefined = c.rules.find(
+        (r: Rule) =>
+          r.category === p.category &&
+          (!r.since || p.day >= r.since) &&
+          (!r.quarter ||
+            r.quarter === Math.ceil(Number(p.day.slice(5, 7)) / 3)),
+      );
+      const rate =
+        rule?.through && p.day > rule.through
+          ? rule.after!
+          : (rule?.rate ?? c.base);
+      return {
+        ...c,
+        cash: !!c.cash,
+        rates: { [p.category]: { rate, cap: rule?.cap ?? null } },
+        matched: !!rule,
+      };
+    });
+  const matched = new Set(cards.filter((c) => c.matched).map((c) => c.name));
+  return estimate(cards, p, values).map((row) => ({
+    ...row,
+    reason: matched.has(row.name) ? row.reason : "Base rate",
+    source: "Entered category",
+  }));
 }

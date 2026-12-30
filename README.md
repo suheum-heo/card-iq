@@ -1,6 +1,6 @@
 # CardIQ
 
-[Try the full app](https://suheum-heo.github.io/card-iq/) · [Validation report](validation/REPORT.md) · [Card catalog](CATALOG.md)
+[Take the guided tour](https://suheum-heo.github.io/card-iq/?tour=1) · [Try the full app](https://suheum-heo.github.io/card-iq/) · [Validation report](validation/REPORT.md) · [Card catalog](CATALOG.md)
 
 CardIQ compares credit card rewards for one purchase and optimizes a year of spending across a wallet. A card that wins on dinner tonight may use up a bonus cap that would save more on a later purchase.
 
@@ -17,7 +17,9 @@ CardIQ compares credit card rewards for one purchase and optimizes a year of spe
 
 The [live demo](https://suheum-heo.github.io/card-iq/) opens with a fictional four-card wallet and 15 purchases. Try **Portfolio → Optimize portfolio**, then **Insights → Analyze year** to compare the recorded choices with the suggested allocation. **Statements → Load synthetic example → Check rewards** shows a mismatch and an unchecked purchase. **Reset demo** clears the tab’s wallet saves and reloads the sample data.
 
-The browser build runs the Python rules in a Web Worker using [Pyodide](https://github.com/pyodide/pyodide/tree/0.29.3). It loads [HiGHS](https://github.com/ERGO-Code/HiGHS) for mixed-integer optimization on demand. The first load can take a few seconds. [Try the lightweight calculator](https://suheum-heo.github.io/card-iq/lite/) for a smaller download.
+The calculator uses the bundled card catalog for common purchases, without waiting for Python. **Quick tour** opens an isolated sample workspace and starts the worker in the background. Back and Next navigate all seven workflows. Escape or Finish tour restores the original workspace.
+
+The browser build runs the Python rules in a Web Worker using [Pyodide](https://github.com/pyodide/pyodide/tree/0.29.3). It loads [HiGHS](https://github.com/ERGO-Code/HiGHS) for mixed-integer optimization on demand. The first advanced calculation can take a few seconds. [Try the lightweight calculator](https://suheum-heo.github.io/card-iq/lite/) for a smaller download.
 
 | Capability | GitHub Pages | Local app |
 | --- | --- | --- |
@@ -122,6 +124,8 @@ Run `.venv/bin/python -m validation.report` to run the full offline suite and ge
 ## Build the full browser demo
 
 After installing Node dependencies, run `npm run guest` with Python 3 and curl on PATH. The build downloads a pinned WebAssembly runtime and verifies dependency hashes. Serve with `python3 -m http.server 8140 --bind 127.0.0.1 -d guest-dist`. Run `node check-guest.mjs` to exercise all tabs, wallet isolation and 130 cases. Pass the live URL as its first argument to test a deployment. Publish only the generated guest-dist files. The lite calculator can be served in the lite subdirectory.
+
+Run `node check-tour.mjs` to test both viewport sizes and `node measure-load.mjs http://127.0.0.1:8140/` for three uncached first-result timings. With the local Python environment installed, `node check-quotes.mjs` checks 2,880 calculator outputs against Python.
 
 ## Build the lightweight calculator
 

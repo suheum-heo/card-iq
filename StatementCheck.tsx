@@ -1,3 +1,4 @@
+import { TourMode, useSample } from "./Tour";
 import { request, guest } from "./guest";
 import React, { useState } from "react";
 type Card = { name: string; cash?: boolean; rewardLabel?: string };
@@ -93,14 +94,17 @@ export function StatementCheck({
   billing: object;
 }) {
   const [selected, choose] = useState(cards[0]?.name || "");
-  const [purchases, edit] = useState("");
+  const tour = React.useContext(TourMode);
+  const form = React.useRef<HTMLFormElement>(null);
+  useSample(() => form.current?.requestSubmit(), cards.length > 0);
+  const [purchases, edit] = useState(tour ? sample : "");
   const [rewards, link] = useState("");
   const [report, show] = useState<Report>();
   const [notice, msg] = useState("");
   const [busy, wait] = useState(false);
   const [filter, setFilter] = useState("all");
   const [points, setPoints] = useState(false);
-  const [demo, setDemo] = useState(false);
+  const [demo, setDemo] = useState(tour);
   const card = cards.find((c) => c.name === selected) ?? cards[0];
   if (!card) return <section>Loading catalog…</section>;
   const freedom = card.name === "Chase Freedom Unlimited";
@@ -168,11 +172,12 @@ export function StatementCheck({
             : "Check the file and reward amounts.",
         );
       show(data);
-      requestAnimationFrame(() =>
-        document
-          .querySelector(".audit-results")
-          ?.scrollIntoView({ block: "start" }),
-      );
+      if (!tour)
+        requestAnimationFrame(() =>
+          document
+            .querySelector(".audit-results")
+            ?.scrollIntoView({ block: "start" }),
+        );
     } catch (error) {
       msg(String(error));
     } finally {
@@ -189,7 +194,7 @@ export function StatementCheck({
             ? "Use fictional records only. Checks run in this browser."
             : "Remove account numbers and personal identifiers. These files stay local and aren’t saved to your wallet."}
         </p>
-        <form key={String(demo)} onSubmit={run} onChange={reset}>
+        <form ref={form} key={String(demo)} onSubmit={run} onChange={reset}>
           <fieldset disabled={busy}>
             <label>
               Card
@@ -392,7 +397,7 @@ export function StatementCheck({
             link("");
             setDemo(false);
             choose(cards[0].name);
-            const f = document.querySelector<HTMLFormElement>(".audit form");
+            const f = form.current;
             f?.reset();
           }}
         >

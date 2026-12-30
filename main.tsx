@@ -1,4 +1,13 @@
-import { request, guest, sampleHistory, sampleBank, walletKey } from "./guest";
+import { Guide, TourMode, useSample } from "./Tour";
+import {
+  quickQuote,
+  guestCards,
+  request,
+  guest,
+  sampleHistory,
+  sampleBank,
+  walletKey,
+} from "./guest";
 import { demo, repo, snapshot, choices, examples, estimate } from "./demo";
 import { StatementCheck } from "./StatementCheck";
 import React from "react";
@@ -6,6 +15,7 @@ import { createRoot } from "react-dom/client";
 import { useState, useEffect, useRef } from "react";
 import {
   Layers,
+  Play,
   SlidersHorizontal,
   Utensils,
   Globe2,
@@ -57,7 +67,7 @@ type Card = {
   note: string;
   reviewed: string;
   annual: number;
-  credit?: { category: string; limit: number; expires_month: number };
+  credit?: { category: string; limit: number };
   welcome?: {
     threshold: number;
     value?: number;
@@ -591,12 +601,20 @@ function Insights({
   const [data, setData] = useState<Analysis>();
   const [notice, msg] = useState("");
   const [busy, wait] = useState(false);
-  let entries: Entry[];
+  let entries: Entry[] = [];
+  let invalid = false;
   try {
     entries = parse(history);
   } catch {
-    return <section>Check the rows in Simulator first.</section>;
+    invalid = true;
   }
+  useSample(
+    analyze,
+    !invalid &&
+      entries.length > 0 &&
+      new Set(entries.map((p) => p.day.slice(0, 4))).size === 1,
+  );
+  if (invalid) return <section>Check the rows in Simulator first.</section>;
   if (!entries.length)
     return <section>Enter purchases in Simulator first.</section>;
   const sorted = [...entries].sort((a, b) => a.day.localeCompare(b.day));
@@ -830,6 +848,7 @@ function Planner({
   const [result, setResult] = useState<Allocation>();
   const [status, msg] = useState("");
   const [rows, setRows] = useState<Entry[]>([]);
+  useSample(run);
   async function run() {
     msg("Solving…");
     setResult(undefined);
@@ -942,6 +961,7 @@ function Travel({
         "Chase Sapphire Preferred",
       ].includes(c.name) && settings.cards.includes(c.name),
   );
+  const travelForm = useRef<HTMLFormElement>(null);
   const [partners, list] = useState<Record<string, number>>({});
   const [routes, show] = useState<Route[]>([]);
   const [error, msg] = useState("");
@@ -953,6 +973,10 @@ function Travel({
       })
       .catch((e) => msg(String(e)));
   }, []);
+  useSample(
+    () => travelForm.current?.requestSubmit(),
+    Object.keys(partners).length > 0,
+  );
   if (!eligible.length)
     return (
       <section>Select Sapphire Preferred or a Bilt card in My wallet.</section>
@@ -974,6 +998,7 @@ function Travel({
           ))}
         </p>
         <form
+          ref={travelForm}
           onChange={() => show([])}
           onSubmit={async (e) => {
             e.preventDefault();
@@ -1350,8 +1375,11 @@ function Simulator({
 }) {
   const [result, setResult] = useState<{ name: string; net: number }[]>([]);
   const [error, report] = useState("");
+  const [replaying, setReplaying] = useState(false);
+  useSample(run);
   async function run() {
     try {
+      setReplaying(true);
       const data = parse(history).map((r) => ({
         ...r,
         grocery,
@@ -1372,6 +1400,8 @@ function Simulator({
       report("");
     } catch {
       report("Simulation failed. Check the purchase rows and selected cards.");
+    } finally {
+      setReplaying(false);
     }
   }
   return (
@@ -1400,16 +1430,22 @@ function Simulator({
             setResult([]);
           }}
         />
-        <button onClick={run}>Run simulation</button>
+        <button disabled={replaying} onClick={run}>
+          Run simulation
+        </button>
         {error}
       </section>
       <section>
         <h2>Net rewards</h2>
-        {!result.length && (
-          <p>
-            Run the sample or enter your own purchases. Each strategy starts
-            with unused quarterly caps.
-          </p>
+        {replaying ? (
+          <p role="status">Replaying purchases…</p>
+        ) : (
+          !result.length && (
+            <p>
+              Run the sample or enter your own purchases. Each strategy starts
+              with unused quarterly caps.
+            </p>
+          )
         )}
         {result.map((r) => (
           <h2 key={r.name}>
@@ -1421,7 +1457,7 @@ function Simulator({
     </div>
   );
 }
-function App() {
+function App({ tour = false, toggle }: { tour?: boolean; toggle: () => void }) {
   const [history, edit] = useState(
     guest
       ? sampleHistory
@@ -1433,13 +1469,13 @@ function App() {
     [allRows, show] = useState<Row[]>([]),
     [status, msg] = useState("Calculating…");
   const [filter, search] = useState("");
-  const [catalog, setCatalog] = useState<Card[]>([]);
+  const [catalog, setCatalog] = useState<Card[]>(guestCards);
   const [saved, setSaved] = useState<Saved[]>([]);
   const [name, rename] = useState("");
   const [version, rev] = useState(0);
   const [note, notify] = useState("");
   const [settings, change] = useState<Settings>({
-    cards: [],
+    cards: guestCards.slice(0, 4).map((c) => c.name),
     restricted: false,
     billing: defaults,
     offers: [],
@@ -1464,16 +1500,21 @@ function App() {
         .catch((e) => msg(String(e)));
       return;
     }
-    api("cards")
-      .then((cs: Card[]) => {
-        setCatalog(cs);
-        change((s) => ({
-          ...s,
-          cards: cs.slice(0, 4).map((c) => c.name),
-          limit: 4,
-        }));
-      })
-      .catch((e) => notify(String(e)));
+    if (!guest)
+      api("cards")
+        .then((cs: Card[]) => {
+          setCatalog(cs);
+          change((s) => ({
+            ...s,
+            cards: cs.slice(0, 4).map((c) => c.name),
+            limit: 4,
+          }));
+        })
+        .catch((e) => notify(String(e)));
+    if (tour) {
+      void request("/api/warm");
+      return;
+    }
     if (guest) {
       try {
         setSaved(JSON.parse(sessionStorage.getItem(walletKey) || "[]"));
@@ -1531,7 +1572,8 @@ function App() {
         ? await api("validate-wallet", { ...draft, version: version + 1 })
         : await api("wallets", draft, "PUT");
       const next = [...saved.filter((x) => x.name !== w.name), w];
-      if (guest) sessionStorage.setItem(walletKey, JSON.stringify(next));
+      if (guest && !tour)
+        sessionStorage.setItem(walletKey, JSON.stringify(next));
       setSaved(next);
       rename(w.name);
       rev(w.version);
@@ -1554,12 +1596,26 @@ function App() {
       }
       return;
     }
+    if (guest) {
+      try {
+        const quick = quickQuote(
+          p,
+          values,
+          settings.opened,
+          settings.billing.grocery,
+        );
+        if (quick) {
+          show(quick);
+          msg("");
+          return;
+        }
+      } catch (e) {
+        msg(String(e));
+        return;
+      }
+    }
     const controller = new AbortController();
-    msg(
-      guest && !catalog.length
-        ? "Starting the in-browser Python engine…"
-        : "Calculating…",
-    );
+    msg(guest ? "Starting the in-browser Python engine…" : "Calculating…");
     request("/api/compare", {
       method: "POST",
       signal: controller.signal,
@@ -1641,30 +1697,36 @@ function App() {
         </nav>
       </header>
       <main>
-        {guest && (
-          <div className="guest">
-            <b>Interactive demo</b>
-            <div>
-              Fictional data · Use sample records only. Saves last in this tab.
+        {tour ? (
+          <Guide tab={tab} go={switchTab} finish={toggle} />
+        ) : (
+          guest && (
+            <div className="guest">
+              <button className="tour-start" onClick={toggle}>
+                <Play size={15} fill="currentColor" />
+                Quick tour
+              </button>
+              <b>Interactive demo</b>
+              <div>Sample data · Wallets save in this tab.</div>
+              <a href={repo} target="_blank" rel="noreferrer">
+                Source ↗
+              </a>
+              <button
+                onClick={() => {
+                  if (
+                    confirm(
+                      "Reset sample purchases and clear this tab’s saved wallets?",
+                    )
+                  ) {
+                    sessionStorage.removeItem(walletKey);
+                    location.reload();
+                  }
+                }}
+              >
+                Reset demo
+              </button>
             </div>
-            <a href={repo} target="_blank" rel="noreferrer">
-              Source ↗
-            </a>
-            <button
-              onClick={() => {
-                if (
-                  confirm(
-                    "Reset sample purchases and clear this tab’s saved wallets?",
-                  )
-                ) {
-                  sessionStorage.removeItem(walletKey);
-                  location.reload();
-                }
-              }}
-            >
-              Reset demo
-            </button>
-          </div>
+          )
         )}
         <h1>
           {tab === "Calculator"
@@ -1714,8 +1776,13 @@ function App() {
               <h2>Saved wallets</h2>
               <p>
                 Save selected cards, valuations, portfolio settings and
-                Simulator history {guest ? "in this browser tab" : "locally"}.
-                Loading replaces current inputs.
+                Simulator history{" "}
+                {tour
+                  ? "until this tour ends"
+                  : guest
+                    ? "in this browser tab"
+                    : "locally"}
+                . Loading replaces current inputs.
               </p>
               <label>
                 Load wallet
@@ -2076,7 +2143,11 @@ function App() {
                   const best = r.net === rows[0].net;
                   const suffix = r.cash ? "%" : "×";
                   return (
-                    <details key={r.name} className={best ? "best" : "choice"}>
+                    <details
+                      key={r.name}
+                      open={(tour && i === 0) || undefined}
+                      className={best ? "best" : "choice"}
+                    >
                       <summary>
                         <div
                           className={"art " + r.name.split(" ")[1]}
@@ -2198,4 +2269,35 @@ function App() {
     </>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);
+function Workspace() {
+  const [tour, setTour] = useState(
+    () => guest && new URLSearchParams(location.search).get("tour") === "1",
+  );
+  const start = React.useCallback(() => setTour(true), []);
+  const end = React.useCallback(() => {
+    if (new URLSearchParams(location.search).has("tour")) {
+      const url = new URL(location.href);
+      url.searchParams.delete("tour");
+      window.history.replaceState(null, "", url);
+    }
+    setTour(false);
+    requestAnimationFrame(() =>
+      document.querySelector<HTMLButtonElement>(".tour-start")?.focus(),
+    );
+  }, []);
+  return (
+    <>
+      <div hidden={tour}>
+        <App toggle={start} />
+      </div>
+      {tour && (
+        <TourMode.Provider value={true}>
+          <div className="touring">
+            <App tour toggle={end} />
+          </div>
+        </TourMode.Provider>
+      )}
+    </>
+  );
+}
+createRoot(document.getElementById("root")!).render(<Workspace />);
