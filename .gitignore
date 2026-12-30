@@ -1,0 +1,11 @@
+.venv/
+node_modules/
+dist/
+__pycache__/
+.local/
+private-statements/
+.env
+.env.*
+.DS_Store
+pages-dist/
+*.log

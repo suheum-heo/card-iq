@@ -1,0 +1,131 @@
+Card,Issuer source,Evidence,Category,USD spent,Unit,Expected,CardIQ,Difference
+Chase Sapphire Preferred,https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred,Rate-derived,Other,100,points,100,100.0,0.0
+Chase Sapphire Preferred,https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred,Rate-derived,Dining,100,points,300,300.0,0.0
+Chase Sapphire Preferred,https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred,Rate-derived,Gas,100,points,300,300.0,0.0
+Chase Sapphire Preferred,https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred,Rate-derived,Travel,100,points,200,200.0,0.0
+Chase Sapphire Preferred,https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred,Rate-derived,Chase Travel,100,points,500,500.0,0.0
+Chase Sapphire Preferred,https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred,Rate-derived,Chase hotel,100,points,0,0.0,0.0
+Chase Sapphire Preferred,https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred,Rate-derived,Streaming,100,points,300,300.0,0.0
+Chase Sapphire Preferred,https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred,Rate-derived,Online groceries,100,points,300,300.0,0.0
+Chase Freedom Unlimited,https://creditcards.chase.com/cash-back-credit-cards/freedom/unlimited,Rate-derived,Other,100,USD,1.5,1.5,0.0
+Chase Freedom Unlimited,https://creditcards.chase.com/cash-back-credit-cards/freedom/unlimited,Rate-derived,Dining,100,USD,3,3.0,0.0
+Chase Freedom Unlimited,https://creditcards.chase.com/cash-back-credit-cards/freedom/unlimited,Rate-derived,Drugstores,100,USD,3,3.0,0.0
+Chase Freedom Unlimited,https://creditcards.chase.com/cash-back-credit-cards/freedom/unlimited,Rate-derived,Chase Travel,100,USD,5,5.0,0.0
+Chase Freedom Unlimited,https://creditcards.chase.com/cash-back-credit-cards/freedom/unlimited,Rate-derived,Chase hotel,100,USD,5,5.0,0.0
+U.S. Bank Altitude Connect,https://www.usbank.com/credit-cards/altitude-connect-visa-signature-credit-card.html,Rate-derived,Other,100,points,100,100.0,0.0
+U.S. Bank Altitude Connect,https://www.usbank.com/credit-cards/altitude-connect-visa-signature-credit-card.html,Rate-derived,Dining,100,points,200,200.0,0.0
+U.S. Bank Altitude Connect,https://www.usbank.com/credit-cards/altitude-connect-visa-signature-credit-card.html,Rate-derived,Groceries,100,points,200,200.0,0.0
+U.S. Bank Altitude Connect,https://www.usbank.com/credit-cards/altitude-connect-visa-signature-credit-card.html,Rate-derived,Online groceries,100,points,200,200.0,0.0
+U.S. Bank Altitude Connect,https://www.usbank.com/credit-cards/altitude-connect-visa-signature-credit-card.html,Rate-derived,Streaming,100,points,200,200.0,0.0
+U.S. Bank Altitude Connect,https://www.usbank.com/credit-cards/altitude-connect-visa-signature-credit-card.html,Rate-derived,Gas,100,points,400,400.0,0.0
+U.S. Bank Altitude Connect,https://www.usbank.com/credit-cards/altitude-connect-visa-signature-credit-card.html,Rate-derived,Travel,100,points,400,400.0,0.0
+U.S. Bank Altitude Connect,https://www.usbank.com/credit-cards/altitude-connect-visa-signature-credit-card.html,Rate-derived,US Bank prepaid,100,points,500,500.0,0.0
+Bilt Blue,https://support.biltrewards.com/hc/en-us/articles/42897766682381-Bilt-Card-2-0-Program-Overview,Rate-derived,Other,100,points,100,100.0,0.0
+Capital One Venture X,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Other,100,miles,200,200.0,0.0
+Capital One Venture X,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Capital One hotel/car,100,miles,1000,1000.0,0.0
+Capital One Venture X,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Capital One vacation rental,100,miles,500,500.0,0.0
+Capital One Venture X,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Capital One flight,100,miles,500,500.0,0.0
+Capital One Venture,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Other,100,miles,200,200.0,0.0
+Capital One Venture,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Capital One hotel/car,100,miles,500,500.0,0.0
+Capital One Venture,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Capital One vacation rental,100,miles,500,500.0,0.0
+Capital One VentureOne,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Other,100,miles,125,125.0,0.0
+Capital One VentureOne,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Capital One hotel/car,100,miles,500,500.0,0.0
+Capital One VentureOne,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Capital One vacation rental,100,miles,500,500.0,0.0
+Capital One Quicksilver,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Other,100,USD,1.5,1.5,0.0
+Capital One Quicksilver,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Capital One hotel/car,100,USD,5,5.0,0.0
+Capital One Quicksilver,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Capital One vacation rental,100,USD,5,5.0,0.0
+Capital One QuicksilverOne,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Other,100,USD,1.5,1.5,0.0
+Capital One QuicksilverOne,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Capital One hotel/car,100,USD,5,5.0,0.0
+Capital One QuicksilverOne,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Capital One vacation rental,100,USD,5,5.0,0.0
+Capital One Quicksilver Student,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Other,100,USD,1.5,1.5,0.0
+Capital One Quicksilver Student,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Capital One hotel/car,100,USD,5,5.0,0.0
+Capital One Quicksilver Student,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Capital One vacation rental,100,USD,5,5.0,0.0
+Capital One Quicksilver Secured,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Other,100,USD,1.5,1.5,0.0
+Capital One Quicksilver Secured,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Capital One hotel/car,100,USD,5,5.0,0.0
+Capital One Quicksilver Secured,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Capital One vacation rental,100,USD,5,5.0,0.0
+Capital One Savor,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Other,100,USD,1,1.0,0.0
+Capital One Savor,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Capital One hotel/car,100,USD,5,5.0,0.0
+Capital One Savor,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Capital One vacation rental,100,USD,5,5.0,0.0
+Capital One Savor,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Dining,100,USD,3,3.0,0.0
+Capital One Savor,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Groceries,100,USD,3,3.0,0.0
+Capital One Savor,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Online groceries,100,USD,3,3.0,0.0
+Capital One Savor,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Entertainment,100,USD,3,3.0,0.0
+Capital One Savor,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Streaming,100,USD,3,3.0,0.0
+Capital One Savor,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Capital One Entertainment,100,USD,8,8.0,0.0
+Capital One SavorOne,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Other,100,USD,1,1.0,0.0
+Capital One SavorOne,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Capital One hotel/car,100,USD,5,5.0,0.0
+Capital One SavorOne,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Capital One vacation rental,100,USD,5,5.0,0.0
+Capital One SavorOne,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Dining,100,USD,3,3.0,0.0
+Capital One SavorOne,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Groceries,100,USD,3,3.0,0.0
+Capital One SavorOne,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Online groceries,100,USD,3,3.0,0.0
+Capital One SavorOne,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Entertainment,100,USD,3,3.0,0.0
+Capital One SavorOne,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Streaming,100,USD,3,3.0,0.0
+Capital One SavorOne,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Capital One Entertainment,100,USD,8,8.0,0.0
+Capital One Savor Student,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Other,100,USD,1,1.0,0.0
+Capital One Savor Student,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Capital One hotel/car,100,USD,5,5.0,0.0
+Capital One Savor Student,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Capital One vacation rental,100,USD,5,5.0,0.0
+Capital One Savor Student,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Dining,100,USD,3,3.0,0.0
+Capital One Savor Student,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Groceries,100,USD,3,3.0,0.0
+Capital One Savor Student,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Online groceries,100,USD,3,3.0,0.0
+Capital One Savor Student,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Entertainment,100,USD,3,3.0,0.0
+Capital One Savor Student,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Streaming,100,USD,3,3.0,0.0
+Capital One Savor Student,https://www.capitalone.com/credit-cards/compare/,Rate-derived,Capital One Entertainment,100,USD,8,8.0,0.0
+REI Co-op Mastercard,https://www.capitalone.com/credit-cards/rei/,Rate-derived,Other,100,REI reward dollars,1.5,1.5,0.0
+REI Co-op Mastercard,https://www.capitalone.com/credit-cards/rei/,Rate-derived,REI,100,REI reward dollars,5,5.0,0.0
+Bilt Obsidian,https://support.biltrewards.com/hc/en-us/articles/42897766682381-Bilt-Card-2-0-Program-Overview,Rate-derived,Other,100,points,100,100.0,0.0
+Bilt Obsidian,https://support.biltrewards.com/hc/en-us/articles/42897766682381-Bilt-Card-2-0-Program-Overview,Rate-derived,Dining,100,points,300,300.0,0.0
+Bilt Obsidian,https://support.biltrewards.com/hc/en-us/articles/42897766682381-Bilt-Card-2-0-Program-Overview,Rate-derived,Travel,100,points,200,200.0,0.0
+Bilt Palladium,https://support.biltrewards.com/hc/en-us/articles/42897766682381-Bilt-Card-2-0-Program-Overview,Rate-derived,Other,100,points,200,200.0,0.0
+United Explorer,https://creditcards.chase.com/travel-credit-cards/united/united-explorer,Rate-derived,Other,100,miles,100,100.0,0.0
+United Explorer,https://creditcards.chase.com/travel-credit-cards/united/united-explorer,Rate-derived,United Airlines,100,miles,300,300.0,0.0
+United Explorer,https://creditcards.chase.com/travel-credit-cards/united/united-explorer,Rate-derived,Dining,100,miles,200,200.0,0.0
+United Explorer,https://creditcards.chase.com/travel-credit-cards/united/united-explorer,Rate-derived,Direct hotel,100,miles,200,200.0,0.0
+United Quest,https://creditcards.chase.com/travel-credit-cards/united/united-quest?iCELL=61FY,Rate-derived,Other,100,miles,100,100.0,0.0
+United Quest,https://creditcards.chase.com/travel-credit-cards/united/united-quest?iCELL=61FY,Rate-derived,United Airlines,100,miles,400,400.0,0.0
+United Quest,https://creditcards.chase.com/travel-credit-cards/united/united-quest?iCELL=61FY,Rate-derived,Dining,100,miles,200,200.0,0.0
+United Quest,https://creditcards.chase.com/travel-credit-cards/united/united-quest?iCELL=61FY,Rate-derived,Travel,100,miles,200,200.0,0.0
+United Quest,https://creditcards.chase.com/travel-credit-cards/united/united-quest?iCELL=61FY,Rate-derived,Streaming,100,miles,200,200.0,0.0
+United Club,https://creditcards.chase.com/travel-credit-cards/united/club-infinite,Rate-derived,Other,100,miles,100,100.0,0.0
+United Club,https://creditcards.chase.com/travel-credit-cards/united/club-infinite,Rate-derived,United Airlines,100,miles,500,500.0,0.0
+United Club,https://creditcards.chase.com/travel-credit-cards/united/club-infinite,Rate-derived,Dining,100,miles,200,200.0,0.0
+United Club,https://creditcards.chase.com/travel-credit-cards/united/club-infinite,Rate-derived,Travel,100,miles,200,200.0,0.0
+Southwest Rapid Rewards Premier,https://creditcards.chase.com/travel-credit-cards/southwest/premier?iCELL=61FY,Rate-derived,Other,100,points,100,100.0,0.0
+Southwest Rapid Rewards Premier,https://creditcards.chase.com/travel-credit-cards/southwest/premier?iCELL=61FY,Rate-derived,Southwest,100,points,300,300.0,0.0
+Southwest Rapid Rewards Premier,https://creditcards.chase.com/travel-credit-cards/southwest/premier?iCELL=61FY,Rate-derived,Dining,100,points,200,200.0,0.0
+Southwest Rapid Rewards Premier,https://creditcards.chase.com/travel-credit-cards/southwest/premier?iCELL=61FY,Rate-derived,Groceries,100,points,200,200.0,0.0
+Southwest Rapid Rewards Priority,https://creditcards.chase.com/travel-credit-cards/southwest/priority,Rate-derived,Other,100,points,100,100.0,0.0
+Southwest Rapid Rewards Priority,https://creditcards.chase.com/travel-credit-cards/southwest/priority,Rate-derived,Southwest,100,points,400,400.0,0.0
+Southwest Rapid Rewards Priority,https://creditcards.chase.com/travel-credit-cards/southwest/priority,Rate-derived,Gas,100,points,200,200.0,0.0
+Southwest Rapid Rewards Priority,https://creditcards.chase.com/travel-credit-cards/southwest/priority,Rate-derived,Dining,100,points,200,200.0,0.0
+IHG One Rewards Premier Select,https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier-select,Rate-derived,Other,100,points,300,300.0,0.0
+IHG One Rewards Premier Select,https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier-select,Rate-derived,IHG,100,points,1200,1200.0,0.0
+IHG One Rewards Premier Select,https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier-select,Rate-derived,Dining,100,points,600,600.0,0.0
+IHG One Rewards Premier Select,https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier-select,Rate-derived,Travel,100,points,600,600.0,0.0
+IHG One Rewards,https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/one-rewards,Rate-derived,Other,100,points,200,200.0,0.0
+IHG One Rewards,https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/one-rewards,Rate-derived,IHG,100,points,500,500.0,0.0
+IHG One Rewards,https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/one-rewards,Rate-derived,Dining,100,points,300,300.0,0.0
+IHG One Rewards,https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/one-rewards,Rate-derived,Groceries,100,points,300,300.0,0.0
+IHG One Rewards,https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/one-rewards,Rate-derived,Gas,100,points,300,300.0,0.0
+Marriott Bonvoy Bountiful,https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bountiful,Rate-derived,Other,100,points,200,200.0,0.0
+Marriott Bonvoy Bountiful,https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bountiful,Rate-derived,Marriott,100,points,600,600.0,0.0
+Marriott Bonvoy Bountiful,https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bountiful,Rate-derived,Dining,100,points,400,400.0,0.0
+Marriott Bonvoy Bountiful,https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bountiful,Rate-derived,Groceries,100,points,400,400.0,0.0
+Marriott Bonvoy Bold,https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold,Rate-derived,Other,100,points,100,100.0,0.0
+Marriott Bonvoy Bold,https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold,Rate-derived,Marriott,100,points,300,300.0,0.0
+Marriott Bonvoy Bold,https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold,Rate-derived,Groceries,100,points,200,200.0,0.0
+Marriott Bonvoy Bold,https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold,Rate-derived,Streaming,100,points,200,200.0,0.0
+British Airways Visa Signature,https://creditcards.chase.com/travel-credit-cards/british-airways,Rate-derived,Other,100,Avios,100,100.0,0.0
+British Airways Visa Signature,https://creditcards.chase.com/travel-credit-cards/british-airways,Rate-derived,Avios flight,100,Avios,300,300.0,0.0
+British Airways Visa Signature,https://creditcards.chase.com/travel-credit-cards/british-airways,Rate-derived,Direct hotel,100,Avios,200,200.0,0.0
+Aer Lingus Visa Signature,https://creditcards.chase.com/travel-credit-cards/aer-lingus,Rate-derived,Other,100,Avios,100,100.0,0.0
+Aer Lingus Visa Signature,https://creditcards.chase.com/travel-credit-cards/aer-lingus,Rate-derived,Avios flight,100,Avios,300,300.0,0.0
+Aer Lingus Visa Signature,https://creditcards.chase.com/travel-credit-cards/aer-lingus,Rate-derived,Direct hotel,100,Avios,200,200.0,0.0
+Iberia Visa Signature,https://creditcards.chase.com/travel-credit-cards/iberia,Rate-derived,Other,100,Avios,100,100.0,0.0
+Iberia Visa Signature,https://creditcards.chase.com/travel-credit-cards/iberia,Rate-derived,Avios flight,100,Avios,300,300.0,0.0
+Iberia Visa Signature,https://creditcards.chase.com/travel-credit-cards/iberia,Rate-derived,Direct hotel,100,Avios,200,200.0,0.0
+Aeroplan Card,https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan,Rate-derived,Other,100,points,100,100.0,0.0
+Aeroplan Card,https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan,Rate-derived,Air Canada,100,points,300,300.0,0.0
+Aeroplan Card,https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan,Rate-derived,Travel,100,points,300,300.0,0.0
+Aeroplan Card,https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan,Rate-derived,Dining,100,points,300,300.0,0.0
+Aeroplan Card,https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan,Rate-derived,Groceries,100,points,300,300.0,0.0
+Aeroplan Card,https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan,Rate-derived,Gas,100,points,200,200.0,0.0

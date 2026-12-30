@@ -1,0 +1,1 @@
+CardIQ is a local single-user rewards planner. Compare eligible cards, save opening dates and history, preview USD bank CSVs, optimize a calendar year, and compare transfer estimates. Public issuer snapshots and user valuations have distinct sources.

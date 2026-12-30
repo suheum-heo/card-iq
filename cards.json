@@ -1,0 +1,925 @@
+[
+  {
+    "name": "Chase Sapphire Preferred",
+    "cpp": 2,
+    "base": 1,
+    "fee": 0,
+    "rules": [
+      {
+        "category": "Dining",
+        "rate": 3
+      },
+      {
+        "category": "Gas",
+        "rate": 3,
+        "since": "2026-06-15"
+      },
+      {
+        "category": "Travel",
+        "rate": 2
+      },
+      {
+        "category": "Chase Travel",
+        "rate": 5
+      },
+      {
+        "category": "Chase hotel",
+        "rate": 5
+      },
+      {
+        "category": "Streaming",
+        "rate": 3
+      },
+      {
+        "category": "Online groceries",
+        "rate": 3,
+        "exclude": [
+          "Target",
+          "Walmart",
+          "Costco",
+          "Sam’s Club",
+          "Sam's Club",
+          "BJ's"
+        ]
+      }
+    ],
+    "annual": 95,
+    "reviewed": "2026-12-29",
+    "source": "https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred",
+    "welcome": {
+      "points": 75000,
+      "threshold": 5000,
+      "months": 3
+    },
+    "credit": {
+      "category": "Chase hotel",
+      "limit": 100,
+      "since": "2026-06-15",
+      "before": 50
+    },
+    "note": "Chase hotel means hotels booked through Chase Travel. Credit resets are estimated by opening anniversary. Streaming must qualify. Online groceries exclude wholesale clubs, Target and Walmart.",
+    "historySource": "https://media.chase.com/news/Meet-the-New-Chase-Sapphire-Preferred",
+    "welcomeVersions": [
+      {
+        "since": "2026-06-15",
+        "through": "2026-06-15",
+        "points": 100000,
+        "months": 3,
+        "threshold": 5000,
+        "source": "https://media.chase.com/news/Meet-the-New-Chase-Sapphire-Preferred"
+      }
+    ]
+  },
+  {
+    "name": "Chase Freedom Unlimited",
+    "cash": true,
+    "cpp": 1,
+    "base": 1.5,
+    "fee": 3,
+    "rules": [
+      {
+        "category": "Dining",
+        "rate": 3
+      },
+      {
+        "category": "Drugstores",
+        "rate": 3
+      },
+      {
+        "category": "Chase Travel",
+        "rate": 5
+      },
+      {
+        "category": "Chase hotel",
+        "rate": 5
+      }
+    ],
+    "annual": 0,
+    "reviewed": "2026-12-29",
+    "source": "https://creditcards.chase.com/cash-back-credit-cards/freedom/unlimited",
+    "welcome": {
+      "value": 200,
+      "threshold": 500,
+      "months": 3
+    },
+    "note": "Foreign fee of 3% is an unverified estimate. Check your account agreement."
+  },
+  {
+    "name": "U.S. Bank Altitude Connect",
+    "cpp": 1,
+    "base": 1,
+    "fee": 0,
+    "rules": [
+      {
+        "category": "Dining",
+        "rate": 2
+      },
+      {
+        "category": "Travel",
+        "rate": 4
+      },
+      {
+        "category": "Streaming",
+        "rate": 2
+      },
+      {
+        "category": "US Bank prepaid",
+        "rate": 5
+      },
+      {
+        "category": "Gas",
+        "rate": 4,
+        "cap": 1000,
+        "exclude": [
+          "Target",
+          "Walmart",
+          "Costco",
+          "Sam’s Club",
+          "Sam's Club",
+          "BJ's"
+        ]
+      },
+      {
+        "category": "Groceries",
+        "rate": 2,
+        "exclude": [
+          "Target",
+          "Walmart",
+          "Costco",
+          "Sam’s Club",
+          "Sam's Club",
+          "BJ's"
+        ]
+      },
+      {
+        "category": "Online groceries",
+        "rate": 2,
+        "exclude": [
+          "Target",
+          "Walmart",
+          "Costco",
+          "Sam’s Club",
+          "Sam's Club",
+          "BJ's"
+        ]
+      }
+    ],
+    "annual": 0,
+    "reviewed": "2026-12-29",
+    "source": "https://www.usbank.com/credit-cards/altitude-connect-visa-signature-credit-card.html",
+    "welcome": {
+      "points": 20000,
+      "threshold": 1000,
+      "days": 90
+    },
+    "note": "US Bank prepaid means prepaid hotels and cars in its Travel Center. Gas includes EV charging. Supercenters, discount and wholesale stores do not qualify for grocery or fuel bonuses. Grocery fuel is excluded. Streaming must qualify."
+  },
+  {
+    "name": "Bilt Blue",
+    "cpp": 1.5,
+    "base": 1,
+    "fee": 0,
+    "rules": [
+      {
+        "category": "Rent",
+        "rate": 0
+      }
+    ],
+    "annual": 0,
+    "reviewed": "2026-12-29",
+    "source": "https://support.biltrewards.com/hc/en-us/articles/42897766682381-Bilt-Card-2-0-Program-Overview",
+    "note": "Housing uses the configured cycle in Portfolio and Insights. Calculator shows standalone earn only."
+  },
+  {
+    "name": "Capital One Venture X",
+    "source": "https://www.capitalone.com/credit-cards/compare/",
+    "reviewed": "2026-12-29",
+    "annual": 395,
+    "base": 2,
+    "cpp": 1,
+    "fee": 0,
+    "rules": [
+      {
+        "category": "Capital One hotel/car",
+        "rate": 10
+      },
+      {
+        "category": "Capital One vacation rental",
+        "rate": 5
+      },
+      {
+        "category": "Capital One flight",
+        "rate": 5
+      }
+    ],
+    "note": "Portal rates require Capital One Travel. Travel credits and anniversary miles excluded."
+  },
+  {
+    "name": "Capital One Venture",
+    "source": "https://www.capitalone.com/credit-cards/compare/",
+    "reviewed": "2026-12-29",
+    "annual": 95,
+    "base": 2,
+    "cpp": 1,
+    "fee": 0,
+    "rules": [
+      {
+        "category": "Capital One hotel/car",
+        "rate": 5
+      },
+      {
+        "category": "Capital One vacation rental",
+        "rate": 5
+      }
+    ],
+    "note": "Portal rates require Capital One Travel. Travel credits and anniversary miles excluded."
+  },
+  {
+    "name": "Capital One VentureOne",
+    "source": "https://www.capitalone.com/credit-cards/compare/",
+    "reviewed": "2026-12-29",
+    "annual": 0,
+    "base": 1.25,
+    "cpp": 1,
+    "fee": 0,
+    "rules": [
+      {
+        "category": "Capital One hotel/car",
+        "rate": 5
+      },
+      {
+        "category": "Capital One vacation rental",
+        "rate": 5
+      }
+    ],
+    "note": "Portal rates require Capital One Travel. Travel credits and anniversary miles excluded."
+  },
+  {
+    "name": "Capital One Quicksilver",
+    "source": "https://www.capitalone.com/credit-cards/compare/",
+    "reviewed": "2026-12-29",
+    "annual": 0,
+    "base": 1.5,
+    "cpp": 1,
+    "cash": true,
+    "fee": 0,
+    "rules": [
+      {
+        "category": "Capital One hotel/car",
+        "rate": 5
+      },
+      {
+        "category": "Capital One vacation rental",
+        "rate": 5
+      }
+    ],
+    "note": "Portal rates require Capital One Travel. "
+  },
+  {
+    "name": "Capital One QuicksilverOne",
+    "source": "https://www.capitalone.com/credit-cards/compare/",
+    "reviewed": "2026-12-29",
+    "annual": 39,
+    "base": 1.5,
+    "cpp": 1,
+    "cash": true,
+    "fee": 0,
+    "rules": [
+      {
+        "category": "Capital One hotel/car",
+        "rate": 5
+      },
+      {
+        "category": "Capital One vacation rental",
+        "rate": 5
+      }
+    ],
+    "note": "Portal rates require Capital One Travel. "
+  },
+  {
+    "name": "Capital One Quicksilver Student",
+    "source": "https://www.capitalone.com/credit-cards/compare/",
+    "reviewed": "2026-12-29",
+    "annual": 0,
+    "base": 1.5,
+    "cpp": 1,
+    "cash": true,
+    "fee": 0,
+    "rules": [
+      {
+        "category": "Capital One hotel/car",
+        "rate": 5
+      },
+      {
+        "category": "Capital One vacation rental",
+        "rate": 5
+      }
+    ],
+    "note": "Portal rates require Capital One Travel. Student eligibility required."
+  },
+  {
+    "name": "Capital One Quicksilver Secured",
+    "source": "https://www.capitalone.com/credit-cards/compare/",
+    "reviewed": "2026-12-29",
+    "annual": 0,
+    "base": 1.5,
+    "cpp": 1,
+    "cash": true,
+    "fee": 0,
+    "rules": [
+      {
+        "category": "Capital One hotel/car",
+        "rate": 5
+      },
+      {
+        "category": "Capital One vacation rental",
+        "rate": 5
+      }
+    ],
+    "note": "Portal rates require Capital One Travel. Requires a security deposit."
+  },
+  {
+    "name": "Capital One Savor",
+    "source": "https://www.capitalone.com/credit-cards/compare/",
+    "reviewed": "2026-12-29",
+    "annual": 0,
+    "base": 1,
+    "cpp": 1,
+    "cash": true,
+    "fee": 0,
+    "rules": [
+      {
+        "category": "Capital One hotel/car",
+        "rate": 5
+      },
+      {
+        "category": "Capital One vacation rental",
+        "rate": 5
+      },
+      {
+        "category": "Groceries",
+        "rate": 3,
+        "exclude": [
+          "Walmart",
+          "Target"
+        ]
+      },
+      {
+        "category": "Online groceries",
+        "rate": 3,
+        "exclude": [
+          "Walmart",
+          "Target"
+        ]
+      },
+      {
+        "category": "Dining",
+        "rate": 3
+      },
+      {
+        "category": "Entertainment",
+        "rate": 3
+      },
+      {
+        "category": "Streaming",
+        "rate": 3
+      },
+      {
+        "category": "Capital One Entertainment",
+        "rate": 8
+      }
+    ],
+    "note": "Portal rates require Capital One Travel. Eligible streaming only. Grocery excludes superstores. "
+  },
+  {
+    "name": "Capital One SavorOne",
+    "source": "https://www.capitalone.com/credit-cards/compare/",
+    "reviewed": "2026-12-29",
+    "annual": 39,
+    "base": 1,
+    "cpp": 1,
+    "cash": true,
+    "fee": 0,
+    "rules": [
+      {
+        "category": "Capital One hotel/car",
+        "rate": 5
+      },
+      {
+        "category": "Capital One vacation rental",
+        "rate": 5
+      },
+      {
+        "category": "Groceries",
+        "rate": 3,
+        "exclude": [
+          "Walmart",
+          "Target"
+        ]
+      },
+      {
+        "category": "Online groceries",
+        "rate": 3,
+        "exclude": [
+          "Walmart",
+          "Target"
+        ]
+      },
+      {
+        "category": "Dining",
+        "rate": 3
+      },
+      {
+        "category": "Entertainment",
+        "rate": 3
+      },
+      {
+        "category": "Streaming",
+        "rate": 3
+      },
+      {
+        "category": "Capital One Entertainment",
+        "rate": 8
+      }
+    ],
+    "note": "Portal rates require Capital One Travel. Eligible streaming only. Grocery excludes superstores. "
+  },
+  {
+    "name": "Capital One Savor Student",
+    "source": "https://www.capitalone.com/credit-cards/compare/",
+    "reviewed": "2026-12-29",
+    "annual": 0,
+    "base": 1,
+    "cpp": 1,
+    "cash": true,
+    "fee": 0,
+    "rules": [
+      {
+        "category": "Capital One hotel/car",
+        "rate": 5
+      },
+      {
+        "category": "Capital One vacation rental",
+        "rate": 5
+      },
+      {
+        "category": "Groceries",
+        "rate": 3,
+        "exclude": [
+          "Walmart",
+          "Target"
+        ]
+      },
+      {
+        "category": "Online groceries",
+        "rate": 3,
+        "exclude": [
+          "Walmart",
+          "Target"
+        ]
+      },
+      {
+        "category": "Dining",
+        "rate": 3
+      },
+      {
+        "category": "Entertainment",
+        "rate": 3
+      },
+      {
+        "category": "Streaming",
+        "rate": 3
+      },
+      {
+        "category": "Capital One Entertainment",
+        "rate": 8
+      }
+    ],
+    "note": "Portal rates require Capital One Travel. Eligible streaming only. Grocery excludes superstores. Student eligibility required."
+  },
+  {
+    "name": "REI Co-op Mastercard",
+    "source": "https://www.capitalone.com/credit-cards/rei/",
+    "reviewed": "2026-12-29",
+    "annual": 0,
+    "base": 1.5,
+    "cpp": 1,
+    "fee": 0,
+    "rules": [
+      {
+        "category": "REI",
+        "rate": 5
+      }
+    ],
+    "note": "Store rewards redeemable at REI. Assumes face value.",
+    "cash": true,
+    "rewardLabel": "REI reward dollars"
+  },
+  {
+    "name": "Bilt Obsidian",
+    "source": "https://support.biltrewards.com/hc/en-us/articles/42897766682381-Bilt-Card-2-0-Program-Overview",
+    "reviewed": "2026-12-29",
+    "annual": 95,
+    "base": 1,
+    "cpp": 1.5,
+    "fee": 0,
+    "rules": [
+      {
+        "category": "Rent",
+        "rate": 0
+      },
+      {
+        "category": "Dining",
+        "rate": 3
+      },
+      {
+        "category": "Travel",
+        "rate": 2
+      }
+    ],
+    "note": "Dining election by default. Use the billing cycle settings for housing. Optional Rent Day bonus in Portfolio and Insights."
+  },
+  {
+    "name": "Bilt Palladium",
+    "source": "https://support.biltrewards.com/hc/en-us/articles/42897766682381-Bilt-Card-2-0-Program-Overview",
+    "reviewed": "2026-12-29",
+    "annual": 495,
+    "base": 2,
+    "cpp": 1.5,
+    "fee": 0,
+    "rules": [
+      {
+        "category": "Rent",
+        "rate": 0
+      }
+    ],
+    "note": "Use the billing cycle settings for housing. Optional Rent Day bonus in Portfolio and Insights."
+  },
+  {
+    "name": "United Explorer",
+    "source": "https://creditcards.chase.com/travel-credit-cards/united/united-explorer",
+    "reviewed": "2026-12-29",
+    "annual": 150,
+    "base": 1,
+    "cpp": 1.2,
+    "fee": 0,
+    "rules": [
+      {
+        "category": "United Airlines",
+        "rate": 3
+      },
+      {
+        "category": "Dining",
+        "rate": 2
+      },
+      {
+        "category": "Direct hotel",
+        "rate": 2
+      }
+    ],
+    "note": "Card miles only. Renewal fee shown. Introductory waiver omitted. Foreign fee assumed zero, check agreement."
+  },
+  {
+    "name": "United Quest",
+    "source": "https://creditcards.chase.com/travel-credit-cards/united/united-quest?iCELL=61FY",
+    "reviewed": "2026-12-29",
+    "annual": 350,
+    "base": 1,
+    "cpp": 1.2,
+    "fee": 0,
+    "rules": [
+      {
+        "category": "United Airlines",
+        "rate": 4
+      },
+      {
+        "category": "Dining",
+        "rate": 2
+      },
+      {
+        "category": "Travel",
+        "rate": 2
+      },
+      {
+        "category": "Streaming",
+        "rate": 2
+      }
+    ],
+    "note": "Card miles only. Travel credits and status benefits omitted. Foreign fee assumed zero, check agreement."
+  },
+  {
+    "name": "United Club",
+    "source": "https://creditcards.chase.com/travel-credit-cards/united/club-infinite",
+    "reviewed": "2026-12-29",
+    "annual": 695,
+    "base": 1,
+    "cpp": 1.2,
+    "fee": 0,
+    "rules": [
+      {
+        "category": "United Airlines",
+        "rate": 5
+      },
+      {
+        "category": "Dining",
+        "rate": 2
+      },
+      {
+        "category": "Travel",
+        "rate": 2
+      }
+    ],
+    "note": "Card miles only. Travel credits and status benefits omitted. Foreign fee assumed zero, check agreement."
+  },
+  {
+    "name": "Southwest Rapid Rewards Premier",
+    "source": "https://creditcards.chase.com/travel-credit-cards/southwest/premier?iCELL=61FY",
+    "reviewed": "2026-12-29",
+    "annual": 149,
+    "base": 1,
+    "cpp": 1.2,
+    "fee": 0,
+    "rules": [
+      {
+        "category": "Southwest",
+        "rate": 3
+      },
+      {
+        "category": "Groceries",
+        "rate": 2,
+        "cap": 8000,
+        "period": "anniversary",
+        "pool": "Food",
+        "exclude": [
+          "Walmart",
+          "Target",
+          "Costco",
+          "Sam's Club",
+          "BJ's"
+        ]
+      },
+      {
+        "category": "Dining",
+        "rate": 2,
+        "cap": 8000,
+        "period": "anniversary",
+        "pool": "Food"
+      }
+    ],
+    "note": "Shared food cap resets on estimated anniversary. Foreign fee assumed zero, check agreement."
+  },
+  {
+    "name": "Southwest Rapid Rewards Priority",
+    "source": "https://creditcards.chase.com/travel-credit-cards/southwest/priority",
+    "reviewed": "2026-12-29",
+    "annual": 229,
+    "base": 1,
+    "cpp": 1.2,
+    "fee": 0,
+    "rules": [
+      {
+        "category": "Southwest",
+        "rate": 4
+      },
+      {
+        "category": "Gas",
+        "rate": 2
+      },
+      {
+        "category": "Dining",
+        "rate": 2
+      }
+    ],
+    "note": "Selected earning categories only. Membership earnings and non-spend benefits excluded. Foreign fee assumed zero, check agreement."
+  },
+  {
+    "name": "IHG One Rewards Premier Select",
+    "source": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/premier-select",
+    "reviewed": "2026-12-29",
+    "annual": 350,
+    "base": 3,
+    "cpp": 0.5,
+    "fee": 0,
+    "rules": [
+      {
+        "category": "IHG",
+        "rate": 12
+      },
+      {
+        "category": "Dining",
+        "rate": 6
+      },
+      {
+        "category": "Travel",
+        "rate": 6
+      }
+    ],
+    "note": "Selected earning categories only. Membership earnings and non-spend benefits excluded. Foreign fee assumed zero, check agreement."
+  },
+  {
+    "name": "IHG One Rewards",
+    "source": "https://creditcards.chase.com/travel-credit-cards/ihg-rewards-club/one-rewards",
+    "reviewed": "2026-12-29",
+    "annual": 0,
+    "base": 2,
+    "cpp": 0.5,
+    "fee": 0,
+    "rules": [
+      {
+        "category": "IHG",
+        "rate": 5
+      },
+      {
+        "category": "Groceries",
+        "rate": 3,
+        "exclude": [
+          "Walmart",
+          "Target",
+          "Costco",
+          "Sam's Club",
+          "BJ's"
+        ]
+      },
+      {
+        "category": "Gas",
+        "rate": 3
+      },
+      {
+        "category": "Dining",
+        "rate": 3
+      }
+    ],
+    "note": "Selected earning categories only. Membership earnings and non-spend benefits excluded. Foreign fee assumed zero, check agreement."
+  },
+  {
+    "name": "Marriott Bonvoy Bountiful",
+    "source": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bountiful",
+    "reviewed": "2026-12-29",
+    "annual": 250,
+    "base": 2,
+    "cpp": 0.8,
+    "fee": 0,
+    "rules": [
+      {
+        "category": "Marriott",
+        "rate": 6
+      },
+      {
+        "category": "Groceries",
+        "rate": 4,
+        "cap": 15000,
+        "period": "year",
+        "pool": "Food",
+        "exclude": [
+          "Walmart",
+          "Target",
+          "Costco",
+          "Sam's Club",
+          "BJ's"
+        ]
+      },
+      {
+        "category": "Dining",
+        "rate": 4,
+        "cap": 15000,
+        "period": "year",
+        "pool": "Food"
+      }
+    ],
+    "note": "Shared dining and grocery cap. Calendar year approximates December statement reset. Foreign fee assumed zero, check agreement."
+  },
+  {
+    "name": "Marriott Bonvoy Bold",
+    "source": "https://creditcards.chase.com/travel-credit-cards/marriott-bonvoy/bold",
+    "reviewed": "2026-12-29",
+    "annual": 0,
+    "base": 1,
+    "cpp": 0.8,
+    "fee": 0,
+    "rules": [
+      {
+        "category": "Marriott",
+        "rate": 3
+      },
+      {
+        "category": "Groceries",
+        "rate": 2,
+        "exclude": [
+          "Walmart",
+          "Target",
+          "Costco",
+          "Sam's Club",
+          "BJ's"
+        ]
+      },
+      {
+        "category": "Streaming",
+        "rate": 2
+      }
+    ],
+    "note": "Selected earning categories only. Membership earnings and non-spend benefits excluded. Foreign fee assumed zero, check agreement."
+  },
+  {
+    "name": "British Airways Visa Signature",
+    "source": "https://creditcards.chase.com/travel-credit-cards/british-airways",
+    "reviewed": "2026-12-29",
+    "annual": 95,
+    "base": 1,
+    "cpp": 1.2,
+    "fee": 0,
+    "rules": [
+      {
+        "category": "Avios flight",
+        "rate": 3
+      },
+      {
+        "category": "Direct hotel",
+        "rate": 2
+      }
+    ],
+    "note": "Avios flight covers eligible British Airways, Aer Lingus and Iberia flights. Foreign fee assumed zero, check agreement."
+  },
+  {
+    "name": "Aer Lingus Visa Signature",
+    "source": "https://creditcards.chase.com/travel-credit-cards/aer-lingus",
+    "reviewed": "2026-12-29",
+    "annual": 95,
+    "base": 1,
+    "cpp": 1.2,
+    "fee": 0,
+    "rules": [
+      {
+        "category": "Avios flight",
+        "rate": 3
+      },
+      {
+        "category": "Direct hotel",
+        "rate": 2
+      }
+    ],
+    "note": "Avios flight covers eligible British Airways, Aer Lingus and Iberia flights. Foreign fee assumed zero, check agreement."
+  },
+  {
+    "name": "Iberia Visa Signature",
+    "source": "https://creditcards.chase.com/travel-credit-cards/iberia",
+    "reviewed": "2026-12-29",
+    "annual": 95,
+    "base": 1,
+    "cpp": 1.2,
+    "fee": 0,
+    "rules": [
+      {
+        "category": "Avios flight",
+        "rate": 3
+      },
+      {
+        "category": "Direct hotel",
+        "rate": 2
+      }
+    ],
+    "note": "Avios flight covers eligible British Airways, Aer Lingus and Iberia flights. Foreign fee assumed zero, check agreement."
+  },
+  {
+    "name": "Aeroplan Card",
+    "source": "https://creditcards.chase.com/travel-credit-cards/aircanada/aeroplan",
+    "reviewed": "2026-12-29",
+    "annual": 195,
+    "base": 1,
+    "cpp": 1.3,
+    "fee": 0,
+    "rules": [
+      {
+        "category": "Air Canada",
+        "rate": 3
+      },
+      {
+        "category": "Travel",
+        "rate": 3
+      },
+      {
+        "category": "Dining",
+        "rate": 3,
+        "through": "2026-12-31",
+        "after": 2
+      },
+      {
+        "category": "Groceries",
+        "rate": 3,
+        "through": "2026-12-31",
+        "after": 2,
+        "exclude": [
+          "Walmart",
+          "Target",
+          "Costco",
+          "Sam's Club",
+          "BJ's"
+        ]
+      },
+      {
+        "category": "Gas",
+        "rate": 2
+      }
+    ],
+    "note": "Dining and grocery drop to 2× in 2027. Omits airline membership accrual. Foreign fee assumed zero, check agreement."
+  }
+]
