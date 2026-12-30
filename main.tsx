@@ -1165,13 +1165,15 @@ function WalletView({ filter }: { filter: string }) {
           {guest
             ? "Showing the last recorded checks. Run locally for scheduled checks."
             : "Public pages are checked while CardIQ runs. Changes require manual review."}{" "}
-          A stable signal does not guarantee identical terms.
+          A stable signal does not guarantee identical terms. Review the source
+          manually when automated checks cannot read the terms.
           {Object.entries(review).map(([url, r]) => (
             <p className="cycle" key={url}>
               <a href={url} target="_blank" rel="noreferrer">
                 {new URL(url).pathname.split("/").pop()}
               </a>{" "}
-              · {r.status} · {r.checked.slice(0, 10)}
+              · {r.status === "Unavailable" ? "Manual review needed" : r.status}{" "}
+              · {r.checked.slice(0, 10)}
               {r.status === "Changed" && (
                 <>
                   <br />
@@ -1323,8 +1325,9 @@ function Importer({ apply }: { apply: (v: string) => void }) {
         {preview && (
           <>
             <p>
-              {preview.rows.length} purchases · {preview.skipped} skipped ·{" "}
-              {preview.unknown} marked Other
+              {preview.rows.length}{" "}
+              {preview.rows.length === 1 ? "purchase" : "purchases"} ·{" "}
+              {preview.skipped} skipped · {preview.unknown} marked Other
               {preview.review.map((note) => (
                 <span key={note}>
                   <br />

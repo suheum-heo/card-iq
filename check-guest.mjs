@@ -47,7 +47,7 @@ try {
   await tab("Statements");
   await tab("Load synthetic example");
   await tab("Check rewards");
-  await page.getByText("2 matched · 1 differ · 1 unchecked").waitFor();
+  await page.getByText("2 matched · 1 mismatch · 1 unchecked").waitFor();
   console.log("Statements passed");
   await tab("My wallet");
   await page.getByLabel("Wallet name").fill("Fictional");

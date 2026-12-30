@@ -639,7 +639,10 @@ export function StatementCheck({
             <h3>Purchase coverage</h3>
             <p>
               {report.matched} matched · {report.checked - report.matched}{" "}
-              differ · {report.rows.length - report.checked} unchecked
+              {report.checked - report.matched === 1
+                ? "mismatch"
+                : "mismatches"}{" "}
+              · {report.rows.length - report.checked} unchecked
             </p>
             {report.checked > 0 && (
               <p>

@@ -44,7 +44,7 @@ try {
     await click("Next");
     await verify(5, "Missed value");
     await click("Next");
-    await verify(6, "2 matched · 1 differ · 1 unchecked");
+    await verify(6, "2 matched · 1 mismatch · 1 unchecked");
     await click("Next");
     await verify(7, "Direct redemption");
     await click("Finish tour");

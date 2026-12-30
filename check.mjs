@@ -1,7 +1,19 @@
 import { chromium } from "playwright";
 const browser = await chromium.launch({ channel: "chrome" });
 const page = await browser.newPage();
-await page.goto("http://127.0.0.1:8134");
+// Keep the save/reload test independent of the developer's wallet database.
+const wallets = new Map();
+await page.route("**/api/wallets", async (route) => {
+  const request = route.request();
+  if (request.method() === "GET")
+    return route.fulfill({ json: [...wallets.values()] });
+  if (request.method() !== "PUT") return route.abort();
+  const data = request.postDataJSON();
+  const saved = { ...data, version: (data.version ?? 0) + 1 };
+  wallets.set(data.name, saved);
+  await route.fulfill({ json: saved });
+});
+await page.goto(process.env.CARDIQ_URL ?? "http://127.0.0.1:8134");
 await page.waitForSelector(".best", { timeout: 3000 });
 await page.screenshot({ path: "/tmp/cardiq.png" });
 await page.setViewportSize({ width: 375, height: 800 });
@@ -51,7 +63,7 @@ await page.locator("input[type=file]").setInputFiles({
   ),
 });
 await tab("Preview import");
-await page.getByText(/1 purchases · 1 skipped/).waitFor();
+await page.getByText(/1 purchase · 1 skipped/).waitFor();
 if (!(await history.inputValue()).includes("99,Gas"))
   throw Error("Preview replaced history");
 await tab("Replace simulator history");

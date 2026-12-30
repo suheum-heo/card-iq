@@ -6,11 +6,11 @@ try {
   page.setDefaultTimeout(4500);
   const click = (name) =>
     page.getByRole("button", { name, exact: true }).click();
-  await page.goto("http://127.0.0.1:8134");
+  await page.goto(process.env.CARDIQ_URL ?? "http://127.0.0.1:8134");
   await click("Statements");
   await click("Load synthetic example");
   await click("Check rewards");
-  await page.getByText("2 matched · 1 differ · 1 unchecked").waitFor();
+  await page.getByText("2 matched · 1 mismatch · 1 unchecked").waitFor();
   assert.equal(await page.evaluate(() => document.body.scrollWidth), 375);
   const [download] = await Promise.all([
     page.waitForEvent("download"),
@@ -39,7 +39,7 @@ try {
     buffer: Buffer.from("ID,Points\nx,135"),
   });
   await click("Check rewards");
-  await page.getByText("1 matched · 0 differ · 0 unchecked").waitFor();
+  await page.getByText("1 matched · 0 mismatches · 0 unchecked").waitFor();
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.screenshot({ path: "/tmp/ciq-audit.png" });
   for (const [card, category, reward] of [
@@ -61,7 +61,7 @@ try {
           reward,
       );
     await click("Check rewards");
-    await page.getByText("1 matched · 0 differ · 0 unchecked").waitFor();
+    await page.getByText("1 matched · 0 mismatches · 0 unchecked").waitFor();
     if (card.startsWith("REI"))
       await page
         .getByText("REI Co-op Mastercard · REI reward dollars")

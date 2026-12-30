@@ -1,0 +1,51 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "15 10 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install dependencies
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install -r requirements.txt
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+          npm ci
+      - name: Test engine and calculator parity
+        run: |
+          python -m unittest
+          npm run build
+          node check-quotes.mjs
+      - name: Build static demo
+        run: npm run guest
+      - name: Exercise browser and walkthrough
+        run: |
+          python -m http.server 8140 --bind 127.0.0.1 -d guest-dist &
+          trap 'kill $!' EXIT
+          curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8140/ >/dev/null
+          node check-guest.mjs
+          node check-tour.mjs
+      - name: Audit deployed wheels
+        run: |
+          python browser/inventory.py > "$RUNNER_TEMP/wheels.txt"
+          pipx run pip-audit --no-deps --disable-pip -r "$RUNNER_TEMP/wheels.txt"
