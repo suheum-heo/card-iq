@@ -20,6 +20,16 @@ try {
     await page.locator(".best aside").first().innerText(),
     /\$9\.00/,
   );
+  for (const [card, label] of [
+    ["Chase Sapphire Preferred", "6.00% estimated return"],
+    ["Chase Freedom Unlimited", "3.00% cash back"],
+  ]) {
+    const rate = page
+      .locator(".calculator summary")
+      .filter({ hasText: card })
+      .locator("aside p");
+    assert.equal(await rate.textContent(), label);
+  }
   await page.screenshot({ path: "/tmp/cardiq-guest.png", fullPage: true });
   console.log(
     "Calculator",

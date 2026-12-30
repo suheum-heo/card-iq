@@ -2197,7 +2197,10 @@ function App({ tour = false, toggle }: { tour?: boolean; toggle: () => void }) {
                         </div>
                         <aside>
                           {money(r.net)}
-                          <p>{(r.net / Number(p.amount)).toFixed(2)}% back</p>
+                          <p>
+                            {(r.net / Number(p.amount)).toFixed(2)}%{" "}
+                            {r.cash ? "cash back" : "estimated return"}
+                          </p>
                         </aside>
                         <ChevronRight />
                       </summary>
