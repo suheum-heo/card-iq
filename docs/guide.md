@@ -114,4 +114,4 @@ python3 browser/inventory.py > .runtime/requirements.txt
 pipx run pip-audit --no-deps --disable-pip -r .runtime/requirements.txt
 ```
 
-The wheel scan excludes the WebAssembly runtime itself. Review its pinned version and hashes in [browser/runtime.py](../browser/runtime.py) when upgrading. A manual review flag means the monitor could not extract enough terms to compare. Open the issuer link to review it directly.
+The wheel scan excludes the WebAssembly runtime itself. Review its pinned version and hashes in [browser/runtime.py](../browser/runtime.py) when upgrading. An unavailable automated check means the monitor could not extract enough terms to compare. [Dated manual reviews](../issuer-reviews.json) document specific terms separately. Check the issuer link for later changes.

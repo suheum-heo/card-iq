@@ -1,3 +1,4 @@
+import issuerReviews from "./issuer-reviews.json";
 import { Guide, TourMode, useSample } from "./Tour";
 import {
   quickQuote,
@@ -1167,12 +1168,26 @@ function WalletView({ filter }: { filter: string }) {
             : "Public pages are checked while CardIQ runs. Changes require manual review."}{" "}
           A stable signal does not guarantee identical terms. Review the source
           manually when automated checks cannot read the terms.
+          {Object.entries(issuerReviews).map(([url, note]) => (
+            <p className="cycle" key={url}>
+              <a href={url} target="_blank" rel="noreferrer">
+                {note.title}
+              </a>{" "}
+              · Manually reviewed {note.date}
+              <br />
+              {note.scope}
+            </p>
+          ))}
+          <h4>Automated checks</h4>
           {Object.entries(review).map(([url, r]) => (
             <p className="cycle" key={url}>
               <a href={url} target="_blank" rel="noreferrer">
                 {new URL(url).pathname.split("/").pop()}
               </a>{" "}
-              · {r.status === "Unavailable" ? "Manual review needed" : r.status}{" "}
+              ·{" "}
+              {r.status === "Unavailable"
+                ? "Automated check unavailable"
+                : r.status}{" "}
               · {r.checked.slice(0, 10)}
               {r.status === "Changed" && (
                 <>

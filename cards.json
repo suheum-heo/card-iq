@@ -186,7 +186,7 @@
       }
     ],
     "annual": 0,
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": "https://support.biltrewards.com/hc/en-us/articles/42897766682381-Bilt-Card-2-0-Program-Overview",
     "note": "Housing uses the configured cycle in Portfolio and Insights. Calculator shows standalone earn only."
   },
@@ -518,7 +518,7 @@
   {
     "name": "Bilt Obsidian",
     "source": "https://support.biltrewards.com/hc/en-us/articles/42897766682381-Bilt-Card-2-0-Program-Overview",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "annual": 95,
     "base": 1,
     "cpp": 1.5,
@@ -542,7 +542,7 @@
   {
     "name": "Bilt Palladium",
     "source": "https://support.biltrewards.com/hc/en-us/articles/42897766682381-Bilt-Card-2-0-Program-Overview",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "annual": 495,
     "base": 2,
     "cpp": 1.5,

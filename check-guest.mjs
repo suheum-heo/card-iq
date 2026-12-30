@@ -50,6 +50,13 @@ try {
   await page.getByText("2 matched · 1 mismatch · 1 unchecked").waitFor();
   console.log("Statements passed");
   await tab("My wallet");
+  await page.getByText("Source check snapshot", { exact: true }).click();
+  const reviews = page
+    .locator("p.cycle")
+    .filter({ hasText: "Manually reviewed" });
+  await reviews.nth(2).waitFor();
+  assert.equal(await reviews.count(), 3);
+  await page.getByText("Source check snapshot", { exact: true }).click();
   await page.getByLabel("Wallet name").fill("Fictional");
   await tab("Save wallet");
   await page.getByText("Saved Fictional", { exact: false }).waitFor();
